@@ -1,0 +1,10 @@
+# Build artifacts (jangan commit ISO/squashfs yang besar)
+*.iso
+*.squashfs
+isobuild/
+*.tar.gz
+*.tar.xz
+
+# OS / editor
+.DS_Store
+*~

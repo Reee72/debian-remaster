@@ -1,0 +1,7 @@
+# ============================================================
+#  CyberDragon OS  —  Base: Pure Debian 13 (trixie)
+#  Mirror: Kartolo / Data Utama (Surabaya, ID)
+# ============================================================
+deb http://kartolo.sby.datautama.net.id/debian/ trixie main contrib non-free non-free-firmware
+deb http://kartolo.sby.datautama.net.id/debian-security/ trixie-security main contrib non-free non-free-firmware
+deb http://kartolo.sby.datautama.net.id/debian/ trixie-updates main contrib non-free non-free-firmware

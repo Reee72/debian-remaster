@@ -1,0 +1,24 @@
+#!/bin/bash
+# CyberDragon category picker: lists apps of a category and launches the chosen one.
+# Usage: cd-catmenu "<CAT regex>" "<Title>"
+CAT="$1"; TITLE="${2:-$1}"
+tmp="$(mktemp)"
+shopt -s nullglob
+for f in /usr/share/applications/*.desktop; do
+  [ -f "$f" ] || continue
+  grep -qi '^NoDisplay=true' "$f" && continue
+  grep -qi '^Type=Application' "$f" || continue
+  ov="$HOME/.local/share/applications/$(basename "$f")"
+  [ -f "$ov" ] && grep -qi '^NoDisplay=true' "$ov" && continue
+  grep -qiE "^Categories=([^#]*;)?(${CAT})(;|$)" "$f" || continue
+  name="$(grep -m1 '^Name=' "$f" | cut -d= -f2-)"
+  id="$(basename "$f")"
+  printf '%s\t%s\n' "$name" "$id" >> "$tmp"
+done
+sort -u "$tmp" -o "$tmp"
+sel="$(cut -f1 "$tmp" | zenity --list --title "$TITLE" --text "Pilih aplikasi $TITLE:" --column "Application" --width 360 --height 500 2>/dev/null)"
+if [ -n "$sel" ]; then
+  id="$(awk -F'\t' -v n="$sel" '$1==n{print $2; exit}' "$tmp")"
+  [ -n "$id" ] && gtk-launch "${id%.desktop}" &
+fi
+rm -f "$tmp"

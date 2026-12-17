@@ -1,0 +1,6 @@
+# Keep the system pure Debian. Kali has very low priority so it never
+# upgrades Debian packages or auto-pulls deps; it only serves packages
+# you explicitly install.
+Package: *
+Pin: release o=Kali
+Pin-Priority: 50

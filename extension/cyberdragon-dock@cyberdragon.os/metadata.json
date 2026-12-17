@@ -1,0 +1,7 @@
+{
+  "uuid": "cyberdragon-dock@cyberdragon.os",
+  "name": "CyberDragon Dock",
+  "description": "Right-edge category dock with hover-reveal flyout menus and animation, for CyberDragon OS.",
+  "shell-version": ["48"],
+  "version-name": "1.0"
+}

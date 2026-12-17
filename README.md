@@ -1,0 +1,123 @@
+<div align="center">
+
+<img src="assets/logos/emblem-logo.png" width="140" alt="CyberDragon OS"/>
+
+# 🐉 CyberDragon OS
+
+**Remaster Debian 13 (trixie) bertema naga-cyber untuk kerja pentest & forensik**
+dengan desktop GNOME kustom, dock magnifikasi ala macOS, anonimitas Tor, dan
+**live ISO + persistence** yang bisa dijalankan dari flashdisk.
+
+<img src="assets/logos/dragon-logo.png" width="320" alt="dragon"/>
+
+</div>
+
+---
+
+> ⚠️ **Disclaimer.** CyberDragon OS memaketkan alat keamanan ofensif (nmap, Metasploit,
+> Caido, AdaptixC2, dll). Alat-alat ini hanya untuk **pengujian yang kamu punya izin sah**
+> atau lingkungan lab milikmu sendiri. Penyalahgunaan adalah tanggung jawab penggunanya.
+
+## Apa ini?
+
+CyberDragon OS **bukan distro yang dibangun dari nol**, melainkan hasil **remaster** sebuah
+sistem Debian 13 yang diinstal di VirtualBox, lalu dikustomisasi penuh *secara langsung*
+(install tools, theming, konfigurasi), dan akhirnya **dibungkus ulang menjadi ISO live**
+pakai `mksquashfs` + `grub-mkrescue`.
+
+Basisnya **Debian murni** — repo utama memakai mirror **Kartolo (Surabaya, ID)**, dan repo
+**Kali** ditambahkan tapi **di-pin prioritas rendah** supaya sistem tetap Debian dan Kali
+hanya dipakai untuk tool yang memang tidak ada di Debian.
+
+## ✨ Fitur utama
+
+| Area | Isi |
+|------|-----|
+| **Basis** | Debian 13 (trixie), GNOME 48.7 / Wayland, GDM3 |
+| **Repo** | Debian murni (mirror Kartolo) + Kali Rolling *pinned* prioritas 50 |
+| **Tools pentest** | nmap, RustScan, Metasploit, Caido, AdaptixC2 (build from source), Sleuth Kit, Autopsy |
+| **Kategori menu** | Kategori baru **Pentest** (Arc Menu gaya Kali, tanpa zoom overview) |
+| **Dock kustom** | **CyberDragon Dock** — auto-hide, ikon magnifikasi "maju" ala macOS, flyout kategori |
+| **Anonimitas** | Tor + proxychains (terverifikasi), OpenVPN/WireGuard, IP/DNS manual |
+| **Browser** | Tor Browser resmi (diverifikasi GPG) |
+| **Branding** | GRUB, Plymouth, GDM, `os-release` → "CyberDragon OS" |
+| **Wi-Fi** | Firmware Intel/Realtek/Atheros/Broadcom/MediaTek (siap di hardware asli) |
+| **Distribusi** | **Live ISO hybrid (BIOS+UEFI)** + **persistence** di flashdisk |
+
+## 📸 Sekilas
+
+| Sebelum (default Debian) | Sesudah (CyberDragon) |
+|---|---|
+| ![baseline](assets/screenshots/before-01-system-baseline.png) | ![arcmenu](assets/screenshots/after-04-arcmenu-pentest.png) |
+| ![pkg-before](assets/screenshots/before-02-pkgmgr-before.png) | ![dock](assets/screenshots/after-05-dock-custom-icons.png) |
+
+## 🗂️ Struktur repo
+
+```
+cyberdragon-os/
+├── README.md                     ← kamu di sini
+├── docs/                         ← dokumentasi berurutan (8 bagian)
+│   ├── 01-konsep.md
+│   ├── 02-repositori-apt.md
+│   ├── 03-tools-pentest.md
+│   ├── 04-desktop-gnome.md
+│   ├── 05-cyberdragon-dock.md
+│   ├── 06-jaringan-anonimitas.md
+│   ├── 07-branding.md
+│   └── 08-build-iso-live-persistence.md
+├── config/                       ← konfigurasi ASLI dari sistem
+│   ├── sources.list              ← mirror Kartolo (Debian murni)
+│   ├── sources.list.d/kali.list  ← repo Kali (signed-by)
+│   ├── preferences.d/kali.pref   ← APT pinning (prio 50)
+│   ├── proxychains4.conf          ← dynamic_chain → Tor :9050
+│   ├── os-release                ← identitas "CyberDragon OS"
+│   ├── default-grub              ← konfigurasi GRUB
+│   └── dconf-cyberdragon.ini     ← dump setting GNOME
+├── extension/
+│   └── cyberdragon-dock@cyberdragon.os/   ← ekstensi GNOME Shell kustom
+│       ├── extension.js
+│       ├── metadata.json
+│       └── stylesheet.css
+├── scripts/                      ← 40+ script build/kustomisasi (01 → 30)
+└── assets/                       ← logo, ikon kategori, screenshot
+```
+
+## 🧭 Alur pembangunan (ringkas, berurutan)
+
+Rincian tiap tahap ada di folder [`docs/`](docs/). Urutan besarnya:
+
+1. **Baseline & snapshot awal** — catat kondisi default sebelum diubah. → [`docs/01`](docs/01-konsep.md)
+2. **Repositori APT** — ganti ke mirror Kartolo + tambah Kali (pinned). → [`docs/02`](docs/02-repositori-apt.md)
+3. **Install tools pentest** — nmap, RustScan, Metasploit, Caido, AdaptixC2, Sleuth Kit, Autopsy. → [`docs/03`](docs/03-tools-pentest.md)
+4. **Kustomisasi desktop GNOME** — tema gelap, wallpaper naga, Arc Menu, kategori Pentest, hapus app konsumer. → [`docs/04`](docs/04-desktop-gnome.md)
+5. **CyberDragon Dock** — ekstensi GNOME Shell kustom (auto-hide + magnifikasi + flyout). → [`docs/05`](docs/05-cyberdragon-dock.md)
+6. **Jaringan & anonimitas** — Tor + proxychains, VPN, IP/DNS manual, firmware Wi-Fi. → [`docs/06`](docs/06-jaringan-anonimitas.md)
+7. **Branding** — GRUB, Plymouth, GDM, `os-release`. → [`docs/07`](docs/07-branding.md)
+8. **Build ISO live + persistence** — `mksquashfs` + `grub-mkrescue`. → [`docs/08`](docs/08-build-iso-live-persistence.md)
+
+## 🚀 Hasil akhir
+
+- **`cyberdragon-os.iso`** — 4.7 GB, ISO 9660 hybrid (boot **BIOS + UEFI**, bisa `dd` ke USB).
+- Isi: `/live/filesystem.squashfs` (4.87 GB, zstd), initrd live, GRUB bertema, menu
+  **Live / Live+Persistence / failsafe**.
+- Login live: user `zyr` (ganti sesuai punyamu).
+
+### Cara pakai singkat
+```bash
+# 1) flash ke flashdisk (ganti sdX — ini menghapus isi USB!)
+sudo dd if=cyberdragon-os.iso of=/dev/sdX bs=4M status=progress oflag=sync
+
+# 2) aktifkan persistence: buat partisi ext4 berlabel "persistence" di sisa USB
+sudo mkfs.ext4 -L persistence /dev/sdX3
+sudo mount /dev/sdX3 /mnt && echo "/ union" | sudo tee /mnt/persistence.conf && sudo umount /mnt
+
+# 3) boot USB → pilih menu "CyberDragon OS — Live + Persistence"
+```
+Detail lengkap: [`docs/08-build-iso-live-persistence.md`](docs/08-build-iso-live-persistence.md).
+
+---
+
+<div align="center">
+Dibangun di atas <b>Debian</b> · GNOME · live-boot · Kali tooling<br/>
+🐉 <i>CyberDragon OS</i>
+</div>
