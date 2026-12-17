@@ -1,0 +1,18 @@
+# Hasil build live-build (jangan di-commit, ukurannya besar)
+*.iso
+*.img
+*.hybrid.iso
+*.contents
+*.files
+*.packages
+*.log
+chroot/
+binary/
+cache/
+.build/
+local/
+
+# File editor / OS
+*.swp
+*~
+.DS_Store
