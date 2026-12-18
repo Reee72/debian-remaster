@@ -1,7 +1,4 @@
 #!/bin/bash
-# ============================================================
-#  CyberDragon OS · 21 — Hapus aplikasi konsumer yang tak dibutuhkan
-# ============================================================
 # Remove consumer apps not needed for pentest (core DE kept intact)
 set -e
 export DEBIAN_FRONTEND=noninteractive

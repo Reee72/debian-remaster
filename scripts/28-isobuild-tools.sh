@@ -1,7 +1,4 @@
 #!/bin/bash
-# ============================================================
-#  CyberDragon OS · 28 — Pasang tools build ISO + live-boot
-# ============================================================
 # Install ISO build tools + live-boot, back up current initrd, make a live initrd.
 set -e
 KVER="$(uname -r)"

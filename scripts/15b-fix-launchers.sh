@@ -1,7 +1,4 @@
 #!/bin/bash
-# ============================================================
-#  CyberDragon OS · 15b — Perbaiki launcher Pentest (pakai skrip pembungkus terminal)
-# ============================================================
 set -e
 APP=/usr/share/applications
 BIN=/usr/local/bin

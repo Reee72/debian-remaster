@@ -1,7 +1,4 @@
 #!/bin/bash
-# ============================================================
-#  CyberDragon OS · 04a — Pasang tools dari Debian: nmap, Sleuth Kit, Autopsy
-# ============================================================
 # 04a — nmap + sleuthkit + autopsy from pure Debian (Kartolo). Probe rustscan deps from Kali.
 set -e
 export DEBIAN_FRONTEND=noninteractive

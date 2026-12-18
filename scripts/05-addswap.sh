@@ -1,7 +1,4 @@
 #!/bin/bash
-# ============================================================
-#  CyberDragon OS · 05 — Tambah swap 4 GB sementara (cegah OOM saat build Qt)
-# ============================================================
 # Temporary 4G swap to prevent OOM during Qt client link. Removed later.
 set -e
 SW=/swapfile-cyberdragon

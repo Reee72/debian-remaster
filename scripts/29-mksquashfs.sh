@@ -1,7 +1,4 @@
 #!/bin/bash
-# ============================================================
-#  CyberDragon OS · 29 — Bungkus sistem jadi filesystem.squashfs (kompresi zstd)
-# ============================================================
 # Build filesystem.squashfs from the running system (zstd), keeping empty mountpoints.
 # Excludes volatile/sensitive data (Claude session, bridge logs, history, machine-id).
 set -e

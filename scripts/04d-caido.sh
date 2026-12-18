@@ -1,7 +1,4 @@
 #!/bin/bash
-# ============================================================
-#  CyberDragon OS · 04d — Pasang Caido (web proxy): versi desktop + CLI
-# ============================================================
 # 04d — Caido (web security proxy): desktop .deb (GUI + dock icon) + CLI binary
 set -e
 export DEBIAN_FRONTEND=noninteractive

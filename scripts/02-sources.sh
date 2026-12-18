@@ -1,7 +1,4 @@
 #!/bin/bash
-# ============================================================
-#  CyberDragon OS · 02 — Atur repositori APT: Debian (mirror Kartolo) + Kali (pinned prio 50)
-# ============================================================
 # 02-sources.sh — CyberDragon OS sources: Kartolo (pure Debian base) + Kali (pinned low)
 # Run as root via: pkexec bash 02-sources.sh
 set -e

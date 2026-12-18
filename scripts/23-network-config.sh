@@ -1,7 +1,4 @@
 #!/bin/bash
-# ============================================================
-#  CyberDragon OS · 23 — Atur jaringan: Tor + proxychains, VPN, IP/DNS manual
-# ============================================================
 # Network config: VPN (OpenVPN/WireGuard) + Anonymity (Tor + proxychains) + manual-config prereqs
 set -e
 export DEBIAN_FRONTEND=noninteractive

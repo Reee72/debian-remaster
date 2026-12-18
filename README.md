@@ -64,7 +64,8 @@ cyberdragon-os/
 │   ├── 06-jaringan-anonimitas.md
 │   ├── 07-branding.md
 │   ├── 08-build-iso-live-persistence.md
-│   └── 09-instalasi-pemakaian.md ← flash USB, persistence, boot
+│   ├── 09-instalasi-pemakaian.md ← flash USB, persistence, boot
+│   └── 10-daftar-script.md       ← tiap script: judul + isinya
 ├── config/                       ← konfigurasi ASLI dari sistem
 │   ├── sources.list              ← mirror Kartolo (Debian murni)
 │   ├── sources.list.d/kali.list  ← repo Kali (signed-by)
@@ -78,7 +79,7 @@ cyberdragon-os/
 │       ├── extension.js
 │       ├── metadata.json
 │       └── stylesheet.css
-├── scripts/                      ← 26 script build berurutan (01 → 30), Bahasa Indonesia
+├── scripts/                      ← 26 script build berurutan (01 → 30)
 └── assets/                       ← logo, ikon kategori, screenshot
 ```
 

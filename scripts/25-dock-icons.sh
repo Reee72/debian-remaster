@@ -1,7 +1,4 @@
 #!/bin/bash
-# ============================================================
-#  CyberDragon OS · 25 — Pasang ikon kustom pada dock kategori
-# ============================================================
 set -e
 APP=/usr/share/applications
 ICO=/home/zyr/Pictures/CyberDragon/icons

@@ -1,7 +1,4 @@
 #!/bin/bash
-# ============================================================
-#  CyberDragon OS · 04c — Pasang Metasploit Framework (installer resmi Rapid7)
-# ============================================================
 # 04c — Metasploit Framework via official Rapid7 omnibus (self-contained, no dep mixing)
 set -e
 export DEBIAN_FRONTEND=noninteractive

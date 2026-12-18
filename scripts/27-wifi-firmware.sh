@@ -1,7 +1,4 @@
 #!/bin/bash
-# ============================================================
-#  CyberDragon OS · 27 — Pasang firmware Wi-Fi (Intel/Realtek/Atheros/Broadcom/MediaTek)
-# ============================================================
 # 27 — firmware Wi-Fi agar jalan di laptop asli (dari non-free-firmware, mirror Kartolo).
 # Di VirtualBox tidak ada perangkat Wi-Fi, jadi ini efektif di hardware nyata.
 set -e
