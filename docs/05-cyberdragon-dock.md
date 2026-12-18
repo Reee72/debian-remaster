@@ -21,15 +21,18 @@ Sumber: [`extension/cyberdragon-dock@cyberdragon.os/`](../extension/cyberdragon-
 
 ## Kategori & ikon
 
-Lima kategori memakai ikon kustom di `assets/icons/`:
+Lima kategori memakai ikon kustom di `assets/icons/`, dengan nama bertema **Yu-Gi-Oh — deck
+Cyber Dragon** (semua diawali "Cyber"):
 
-| Kategori | Ikon | Cocokkan `Categories=` |
+| Kategori (tampil) | Ikon | Cocokkan `Categories=` |
 |---|---|---|
-| Cybersecurity | `cybersecurity.png` | `X-Pentest` |
-| Network | `network.png` | `Network` |
-| Applications | `applications.png` | `Office` |
-| System | `system.png` | `System`, `Settings` |
-| Utilities | `utilities.png` | `Utility`, `Accessories` |
+| **Cyber Destruction** (pentest) | `cybersecurity.png` | `X-Pentest` |
+| **Cyber Eksploring** (network) | `network.png` | `Network` |
+| **Cyber Fusion** (aplikasi) | `applications.png` | `Office` |
+| **Cyber RevySystem** (system) | `system.png` | `System`, `Settings` |
+| **Cyber Repair** (utilitas) | `utilities.png` | `Utility`, `Accessories` |
+
+> Kategori **Pentest** di Arc Menu juga dinamai **Cyber Destruction**.
 
 ## Detail teknis
 

@@ -9,11 +9,11 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 const ICON_DIR = '/home/zyr/Pictures/CyberDragon/icons';
 
 const CATEGORIES = [
-    {label: 'Cybersecurity', icon: 'cybersecurity.png', tokens: ['x-pentest']},
-    {label: 'Network',       icon: 'network.png',       tokens: ['network']},
-    {label: 'Applications',  icon: 'applications.png',  tokens: ['office']},
-    {label: 'System',        icon: 'system.png',        tokens: ['system', 'settings']},
-    {label: 'Utilities',     icon: 'utilities.png',     tokens: ['utility', 'accessories']},
+    {label: 'Cyber Destruction', icon: 'cybersecurity.png', tokens: ['x-pentest']},
+    {label: 'Cyber Eksploring',  icon: 'network.png',       tokens: ['network']},
+    {label: 'Cyber Fusion',      icon: 'applications.png',  tokens: ['office']},
+    {label: 'Cyber RevySystem',  icon: 'system.png',        tokens: ['system', 'settings']},
+    {label: 'Cyber Repair',      icon: 'utilities.png',     tokens: ['utility', 'accessories']},
 ];
 
 const PINNED = ['com.anthropic.Claude.desktop', 'org.gnome.Nautilus.desktop'];
