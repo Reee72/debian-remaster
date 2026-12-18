@@ -40,7 +40,8 @@ hanya dipakai untuk tool yang memang tidak ada di Debian.
 | **Browser** | Tor Browser resmi (diverifikasi GPG) |
 | **Branding** | GRUB, Plymouth, GDM, `os-release` → "CyberDragon OS" |
 | **Wi-Fi** | Firmware Intel/Realtek/Atheros/Broadcom/MediaTek (siap di hardware asli) |
-| **Distribusi** | **Live ISO hybrid (BIOS+UEFI)** + **persistence** di flashdisk |
+| **Bea Cukai** | Pemindai unduhan: file masuk storage browser → scan ClamAV → aman ke storage utama, bahaya ke karantina (opsional, bisa ON/OFF) |
+| **Distribusi** | **Live ISO hybrid (BIOS+UEFI)** + **persistence** di flashdisk; akun generik `cyberdragon` (tanpa data pribadi) |
 
 ## 📸 Sekilas
 
@@ -64,8 +65,9 @@ cyberdragon-os/
 │   ├── 06-jaringan-anonimitas.md
 │   ├── 07-branding.md
 │   ├── 08-build-iso-live-persistence.md
-│   ├── 09-instalasi-pemakaian.md ← flash USB, persistence, boot
-│   └── 10-daftar-script.md       ← tiap script: judul + isinya
+│   ├── 09-instalasi-pemakaian.md ← flash USB, persistence, boot, akun generik
+│   ├── 10-daftar-script.md       ← tiap script: judul + isinya
+│   └── 11-bea-cukai.md           ← fitur pemindai unduhan + RISIKO
 ├── config/                       ← konfigurasi ASLI dari sistem
 │   ├── sources.list              ← mirror Kartolo (Debian murni)
 │   ├── sources.list.d/kali.list  ← repo Kali (signed-by)
@@ -98,6 +100,7 @@ Rincian tiap tahap ada di folder [`docs/`](docs/). Urutan besarnya:
 7. **Branding** — GRUB, Plymouth, GDM, `os-release`. → [`docs/07`](docs/07-branding.md)
 8. **Build ISO live + persistence** — `mksquashfs` + `grub-mkrescue`. → [`docs/08`](docs/08-build-iso-live-persistence.md)
 9. **Instalasi & pemakaian** — flash ke USB, atur persistence, boot. → [`docs/09`](docs/09-instalasi-pemakaian.md)
+10. **Fitur Bea Cukai** — pemindai unduhan (storage browser → scan → storage utama/karantina) + **risiko**. → [`docs/11`](docs/11-bea-cukai.md)
 
 ## 🚀 Hasil akhir
 

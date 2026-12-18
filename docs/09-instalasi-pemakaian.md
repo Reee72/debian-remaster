@@ -1,7 +1,16 @@
 # 09 · Cara Instalasi & Pemakaian
 
-CyberDragon OS dirilis sebagai **live ISO** (`cyberdragon-os.iso`, ~4.7 GB) — jalan langsung
-dari flashdisk, dengan opsi **persistence** (perubahan tersimpan). Login live: user `zyr`.
+CyberDragon OS dirilis sebagai **live ISO** (`cyberdragon-os.iso`, ~4.5 GB) — jalan langsung
+dari flashdisk, dengan opsi **persistence** (perubahan tersimpan).
+
+### Akun (versi sebar/bersih)
+ISO distribusi memakai **akun generik** (seperti ISO resmi), **tanpa akun pribadi pembuat**:
+
+- user: **`cyberdragon`** · password: **`cyberdragon`** (anggota `sudo`)
+- Tanpa keyring/password tersimpan, tanpa sesi aplikasi, `machine-id` & SSH host key
+  dibuat ulang saat boot pertama.
+
+> Ganti password segera setelah boot: `passwd`.
 
 ## A. Tes dulu tanpa flashdisk (disarankan)
 Pasang ISO sebagai optical disc di VM baru (VirtualBox/VMware) → boot → muncul menu GRUB
