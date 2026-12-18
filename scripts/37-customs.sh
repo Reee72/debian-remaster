@@ -4,8 +4,8 @@
 set -e
 export DEBIAN_FRONTEND=noninteractive
 
-echo "[*] 1. Install ClamAV + inotify + notify"
-apt-get install -y clamav clamav-freshclam inotify-tools libnotify-bin
+echo "[*] 1. Install ClamAV + inotify + notify + attr (penanda xattr)"
+apt-get install -y clamav clamav-freshclam inotify-tools libnotify-bin attr
 
 echo "[*] 2. Update database virus (freshclam) — sekali, biar offline di ISO"
 systemctl stop clamav-freshclam 2>/dev/null || true
@@ -14,31 +14,45 @@ freshclam || echo "   (freshclam gagal/parsial — DB bisa diupdate lagi saat on
 echo "[*] 3. Watcher 'bea cukai' -> /usr/local/bin/cyberdragon-customs-watch"
 cat > /usr/local/bin/cyberdragon-customs-watch <<'WATCH'
 #!/bin/bash
-# Pantau BrowserStorage; setiap file download selesai -> scan -> pindah sesuai hasil.
+# Pantau BrowserStorage (gerbang) DAN Storage utama (tutup jalur bypass transfer).
+# File hanya boleh ada di Storage kalau sudah bercap xattr "sudah discan".
 BROWSER="$HOME/BrowserStorage"
 MAIN="$HOME/Storage"
 QUAR="$HOME/Quarantine"
+MARK="user.beacukai"
 mkdir -p "$BROWSER" "$MAIN" "$QUAR"
 notify(){ command -v notify-send >/dev/null && notify-send -a "Bea Cukai" "$@"; }
-scan_one(){
-  local f="$1"; local b; b="$(basename "$f")"
-  [ -f "$f" ] || return
-  case "$b" in *.part|*.crdownload|*.tmp|*.partial) return;; esac   # download belum selesai
+is_partial(){ case "$1" in *.part|*.crdownload|*.tmp|*.partial) return 0;; *) return 1;; esac; }
+
+# File di BrowserStorage -> scan -> aman: cap + pindah ke Storage; bahaya: karantina
+scan_gate(){
+  local f="$1" b; b="$(basename "$f")"; [ -f "$f" ] || return
+  is_partial "$b" && return
   sleep 1
-  notify "🔍 Memindai unduhan" "$b sedang diperiksa…"
+  notify "🔍 Memindai" "$b sedang diperiksa…"
   if clamscan --no-summary --infected "$f" | grep -q "FOUND"; then
-     local v; v="$(clamscan --no-summary "$f" | awk '/FOUND/{print $2}' | head -1)"
      mv -f "$f" "$QUAR/" 2>/dev/null
-     notify -u critical "⛔ DITAHAN Bea Cukai" "$b terdeteksi ancaman ($v) → dikarantina."
+     notify -u critical "⛔ DITAHAN Bea Cukai" "$b berbahaya → dikarantina."
   else
+     setfattr -n "$MARK" -v ok "$f" 2>/dev/null
      mv -f "$f" "$MAIN/" 2>/dev/null
-     notify "✅ LOLOS Bea Cukai" "$b aman → dipindah ke Storage utama."
+     notify "✅ LOLOS Bea Cukai" "$b aman → Storage utama."
   fi
 }
-notify "🛡️ Bea Cukai aktif" "Unduhan akan diperiksa sebelum masuk Storage utama."
-inotifywait -m -q -e close_write -e moved_to --format '%w%f' "$BROWSER" | while read -r file; do
-  scan_one "$file"
-done
+
+# File muncul di Storage TANPA cap (hasil transfer/bypass: USB, scp, copy) -> tarik ke gerbang
+pull_back(){
+  local f="$1" b; b="$(basename "$f")"; [ -f "$f" ] || return
+  is_partial "$b" && return
+  getfattr -n "$MARK" "$f" >/dev/null 2>&1 && return   # sudah discan -> biarkan
+  notify "↩️ Lewat Bea Cukai dulu" "$b diperiksa sebelum boleh di Storage."
+  mv -f "$f" "$BROWSER/" 2>/dev/null                   # memicu scan_gate
+}
+
+notify "🛡️ Bea Cukai aktif" "Unduhan & transfer diperiksa sebelum masuk Storage utama."
+( inotifywait -m -q -e close_write -e moved_to --format '%w%f' "$BROWSER" | while read -r f; do scan_gate "$f"; done ) &
+( inotifywait -m -q -e close_write -e moved_to --format '%w%f' "$MAIN"    | while read -r f; do pull_back "$f"; done ) &
+wait
 WATCH
 chmod +x /usr/local/bin/cyberdragon-customs-watch
 

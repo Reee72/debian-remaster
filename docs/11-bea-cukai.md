@@ -26,10 +26,21 @@ tidak pernah otomatis masuk ke data utama pengguna.
 ## Cara kerja
 
 1. Unduhan diarahkan ke `~/BrowserStorage` (via `XDG_DOWNLOAD_DIR`).
-2. Sebuah service (`inotifywait`) memantau folder itu; begitu unduhan selesai → **ClamAV**
-   memindai file.
-3. **Aman** → file dipindah ke `~/Storage` + notifikasi "✅ LOLOS Bea Cukai".
-4. **Bahaya** → file dipindah ke `~/Quarantine` + notifikasi "⛔ DITAHAN Bea Cukai".
+2. Service (`inotifywait`) memantau folder itu; begitu unduhan selesai → **ClamAV** memindai.
+3. **Aman** → file diberi **cap xattr** (`user.beacukai`) lalu dipindah ke `~/Storage` + notifikasi "✅ LOLOS".
+4. **Bahaya** → file dipindah ke `~/Quarantine` + notifikasi "⛔ DITAHAN".
+
+### Menutup jalur bypass (transfer file)
+Watcher **juga memantau `~/Storage`**. Setiap file yang muncul di Storage **tanpa cap
+"sudah discan"** (hasil transfer: USB, `scp`, copy manual) otomatis **ditarik balik ke
+BrowserStorage** untuk diperiksa dulu. Jadi walau file "kelihatannya" sudah di Storage utama
+lewat bypass, ia tetap **wajib lewat gerbang Bea Cukai** sebelum benar-benar menetap di sana.
+Cap xattr mencegah file yang sudah discan diproses berulang (tidak ada loop).
+
+### Kapasitas mengikuti device
+Storage = folder, jadi kapasitasnya **ikut device**: di **live USB kecil** semuanya kecil;
+begitu ISO **dipasang permanen** ke harddisk besar, cakupan storage otomatis luas. Tidak ada
+batas keras yang dipaksakan — menyesuaikan media.
 
 Komponen: `clamav` (clamscan + DB offline), `inotify-tools`, `libnotify-bin`.
 Script: watcher `/usr/local/bin/cyberdragon-customs-watch`, service user
@@ -52,8 +63,8 @@ Default: **aktif**.
 | 1 | **False positive** | File aman dikira bahaya → masuk Quarantine, user bingung/akses hilang | Cek folder Quarantine; whitelist; update DB |
 | 2 | **False negative** | ClamAV berbasis *signature* → malware baru/zero-day bisa lolos ke Storage | Jangan jadikan satu-satunya proteksi; tetap waspada |
 | 3 | **Latensi/performa** | `clamscan` memuat DB (~108 MB) tiap pindai → file besar lambat tersedia | Pakai `clamd`/`clamdscan` (daemon) untuk lebih cepat |
-| 4 | **Kapasitas tidak keras** | BrowserStorage berupa folder (bukan partisi) → "kecil" hanya logis; bisa penuhi disk | Pakai partisi/quota saat install permanen |
-| 5 | **Jalur bypass** | File dari USB/scp/torrent di lokasi lain **tidak** lewat gerbang | Arahkan semua sumber masuk ke BrowserStorage / pindai manual |
+| 4 | **Kapasitas ikut device** | Storage = folder → kapasitas menyesuaikan media (kecil di live USB, luas saat terpasang permanen). Konsekuensinya tak ada batas keras, unduhan besar bisa penuhi media | Install permanen untuk ruang luas; pakai quota bila perlu |
+| 5 | **Bypass sebagian tertutup** | Transfer yang **ditulis ke Storage** (USB/scp/copy) kini ditarik balik untuk dipindai. Tapi file yang **dibuka langsung dari media eksternal** (tanpa disalin masuk) tetap tak terpindai | Salin dulu ke dalam sistem; jangan jalankan langsung dari USB |
 | 6 | **DB usang** | DB offline di ISO menua → deteksi menurun | `freshclam` saat online / aktifkan service freshclam |
 | 7 | **Alur app rusak** | App/browser yang mengharap file di `Downloads` tak menemukannya (sudah dipindah) | Edukasi user; Tor Browser set download dir manual |
 | 8 | **Bukan sandbox** | Malware tidak dieksekusi otomatis, tapi jika user **membuka** file di BrowserStorage/Quarantine tetap berisiko | Jangan buka isi Quarantine; hapus |
