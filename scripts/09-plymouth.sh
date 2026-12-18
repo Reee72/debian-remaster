@@ -1,4 +1,7 @@
 #!/bin/bash
+# ============================================================
+#  CyberDragon OS · 09 — Pasang tema Plymouth naga (splash saat booting)
+# ============================================================
 # Install CyberDragon Plymouth boot splash (run as root via pkexec)
 set -e
 A=/home/zyr/Pictures/remaster-doc/assets

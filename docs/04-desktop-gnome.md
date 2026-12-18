@@ -36,15 +36,4 @@ ramping.
 
 > Script: [`scripts/21-remove-consumer-apps.sh`](../scripts/21-remove-consumer-apps.sh)
 
-## Catatan "before/after"
-
-Beberapa elemen sengaja dikembalikan ke default sementara untuk mengambil screenshot
-**before**, lalu dikembalikan lagi ke versi CyberDragon — itulah guna skrip `17..20` dan
-`19-restore-desktop-nodock.sh`.
-
-> Script revert/restore: [`17-revert-desktop.sh`](../scripts/17-revert-desktop.sh),
-> [`18-revert-boot.sh`](../scripts/18-revert-boot.sh),
-> [`19-restore-desktop-nodock.sh`](../scripts/19-restore-desktop-nodock.sh),
-> [`20-restore-boot.sh`](../scripts/20-restore-boot.sh)
-
 Lanjut ke → [05 · CyberDragon Dock](05-cyberdragon-dock.md)

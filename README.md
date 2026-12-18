@@ -8,8 +8,6 @@
 dengan desktop GNOME kustom, dock magnifikasi ala macOS, anonimitas Tor, dan
 **live ISO + persistence** yang bisa dijalankan dari flashdisk.
 
-<img src="assets/logos/dragon-logo.png" width="320" alt="dragon"/>
-
 </div>
 
 ---
@@ -56,15 +54,17 @@ hanya dipakai untuk tool yang memang tidak ada di Debian.
 ```
 cyberdragon-os/
 ├── README.md                     ← kamu di sini
-├── docs/                         ← dokumentasi berurutan (8 bagian)
+├── docs/                         ← dokumentasi berurutan
+│   ├── 00-prosedur-ringkas.md    ← ⭐ alur urut "sekali jalan, minim error"
 │   ├── 01-konsep.md
 │   ├── 02-repositori-apt.md
-│   ├── 03-tools-pentest.md
+│   ├── 03-tools-pentest.md       ← cara instalasi per tool
 │   ├── 04-desktop-gnome.md
 │   ├── 05-cyberdragon-dock.md
 │   ├── 06-jaringan-anonimitas.md
 │   ├── 07-branding.md
-│   └── 08-build-iso-live-persistence.md
+│   ├── 08-build-iso-live-persistence.md
+│   └── 09-instalasi-pemakaian.md ← flash USB, persistence, boot
 ├── config/                       ← konfigurasi ASLI dari sistem
 │   ├── sources.list              ← mirror Kartolo (Debian murni)
 │   ├── sources.list.d/kali.list  ← repo Kali (signed-by)
@@ -78,11 +78,13 @@ cyberdragon-os/
 │       ├── extension.js
 │       ├── metadata.json
 │       └── stylesheet.css
-├── scripts/                      ← 40+ script build/kustomisasi (01 → 30)
+├── scripts/                      ← 26 script build berurutan (01 → 30), Bahasa Indonesia
 └── assets/                       ← logo, ikon kategori, screenshot
 ```
 
 ## 🧭 Alur pembangunan (ringkas, berurutan)
+
+⭐ **Panduan urut lengkap ("sekali jalan, minim error"): [`docs/00-prosedur-ringkas.md`](docs/00-prosedur-ringkas.md)** — 26 langkah berurutan dengan catatan anti-error.
 
 Rincian tiap tahap ada di folder [`docs/`](docs/). Urutan besarnya:
 
@@ -94,6 +96,7 @@ Rincian tiap tahap ada di folder [`docs/`](docs/). Urutan besarnya:
 6. **Jaringan & anonimitas** — Tor + proxychains, VPN, IP/DNS manual, firmware Wi-Fi. → [`docs/06`](docs/06-jaringan-anonimitas.md)
 7. **Branding** — GRUB, Plymouth, GDM, `os-release`. → [`docs/07`](docs/07-branding.md)
 8. **Build ISO live + persistence** — `mksquashfs` + `grub-mkrescue`. → [`docs/08`](docs/08-build-iso-live-persistence.md)
+9. **Instalasi & pemakaian** — flash ke USB, atur persistence, boot. → [`docs/09`](docs/09-instalasi-pemakaian.md)
 
 ## 🚀 Hasil akhir
 

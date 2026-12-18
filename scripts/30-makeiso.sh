@@ -1,4 +1,7 @@
 #!/bin/bash
+# ============================================================
+#  CyberDragon OS · 30 — Rakit ISO live hybrid (BIOS+UEFI) dengan grub-mkrescue
+# ============================================================
 # Assemble the bootable hybrid ISO (BIOS+UEFI) from the squashfs image tree.
 set -e
 BUILD=/home/zyr/isobuild

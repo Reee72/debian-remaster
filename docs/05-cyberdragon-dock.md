@@ -51,9 +51,7 @@ gsettings set org.gnome.shell enabled-extensions \
 ```
 
 > Script pendukung: [`scripts/22-dock-categories.sh`](../scripts/22-dock-categories.sh),
-> [`25-dock-icons.sh`](../scripts/25-dock-icons.sh),
-> [`set-extensions.sh`](../scripts/set-extensions.sh),
-> picker lama berbasis zenity: [`cd-catmenu`](../scripts/cd-catmenu)
+> [`25-dock-icons.sh`](../scripts/25-dock-icons.sh)
 
 ![dock](../assets/screenshots/after-05-dock-custom-icons.png)
 

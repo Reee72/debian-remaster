@@ -1,4 +1,7 @@
 #!/bin/bash
+# ============================================================
+#  CyberDragon OS · 07 — Terapkan tampilan GNOME: gelap, teal, wallpaper, animasi off
+# ============================================================
 # Apply CyberDragon GNOME look (run as user zyr, NOT root)
 export XDG_RUNTIME_DIR=/run/user/1000
 export DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus

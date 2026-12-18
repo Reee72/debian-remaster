@@ -1,4 +1,7 @@
 #!/bin/bash
+# ============================================================
+#  CyberDragon OS · 05b — Pasang AdaptixC2 (hasil build) ke /opt + ikon dock
+# ============================================================
 # Install AdaptixC2 (server + client + extenders) to /opt + launchers + dock icon
 set -e
 SRC=/home/zyr/build/AdaptixC2

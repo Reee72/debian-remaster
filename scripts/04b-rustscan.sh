@@ -1,4 +1,7 @@
 #!/bin/bash
+# ============================================================
+#  CyberDragon OS · 04b — Pasang RustScan dari repo Kali (eksplisit, pinned)
+# ============================================================
 # 04b — rustscan from Kali (explicit, pinned). Clean: no extra deps.
 set -e
 export DEBIAN_FRONTEND=noninteractive

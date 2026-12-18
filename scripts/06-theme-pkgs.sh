@@ -1,4 +1,7 @@
 #!/bin/bash
+# ============================================================
+#  CyberDragon OS · 06 — Pasang paket tema & ekstensi (Papirus, Arc Menu, dll)
+# ============================================================
 # Install theming packages for CyberDragon GNOME customization
 set -e
 export DEBIAN_FRONTEND=noninteractive

@@ -1,4 +1,7 @@
 #!/bin/bash
+# ============================================================
+#  CyberDragon OS · 11 — Pasang tema GRUB naga (menu boot)
+# ============================================================
 # CyberDragon GRUB theme (reversible; backs up /etc/default/grub)
 set -e
 C=/home/zyr/Pictures/CyberDragon

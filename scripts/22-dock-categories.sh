@@ -1,4 +1,7 @@
 #!/bin/bash
+# ============================================================
+#  CyberDragon OS · 22 — Buat dock kategori (launcher per kategori)
+# ============================================================
 set -e
 install -m755 /home/zyr/Pictures/remaster-doc/scripts/cd-catmenu /usr/local/bin/cd-catmenu
 APP=/usr/share/applications

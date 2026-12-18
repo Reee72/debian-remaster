@@ -1,4 +1,7 @@
 #!/bin/bash
+# ============================================================
+#  CyberDragon OS · 26 — Pasang Tor Browser resmi (download + verifikasi GPG)
+# ============================================================
 # Install official Tor Browser (verified) to /opt, owned by zyr for self-update.
 set -e
 V=16.0.4

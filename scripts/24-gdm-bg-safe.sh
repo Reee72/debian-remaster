@@ -1,4 +1,7 @@
 #!/bin/bash
+# ============================================================
+#  CyberDragon OS · 24 — Ganti background layar login GDM (versi aman anti-lockout)
+# ============================================================
 # Apply CyberDragon GDM login background (optimized, rebuilt from clean original). Reversible.
 set -e
 SH=/usr/share/cyberdragon
