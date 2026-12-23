@@ -8,6 +8,12 @@
 dengan desktop GNOME kustom, dock magnifikasi ala macOS, anonimitas Tor, dan
 **live ISO + persistence** yang bisa dijalankan dari flashdisk.
 
+<br/>
+
+[![Download CyberDragon OS ISO](https://img.shields.io/badge/⬇%20Download%20CyberDragon%20OS%20ISO-Google%20Drive-4285F4?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1y8OA3-vmN1Un2ud0crL7ew4U9vbjAv6F)
+
+<sub>ISO ~4,8 GB · klik tombol → langsung ke Google Drive</sub>
+
 </div>
 
 ---
@@ -102,12 +108,22 @@ Rincian tiap tahap ada di folder [`docs/`](docs/). Urutan besarnya:
 9. **Instalasi & pemakaian** — flash ke USB, atur persistence, boot. → [`docs/09`](docs/09-instalasi-pemakaian.md)
 10. **Fitur Bea Cukai** — pemindai unduhan (storage browser → scan → storage utama/karantina) + **risiko**. → [`docs/11`](docs/11-bea-cukai.md)
 
+## ⬇️ Download ISO
+
+ISO-nya berukuran **~4,8 GB** — melebihi batas file GitHub (100 MB di repo, 2 GB per aset
+Release), jadi file di-host di **Google Drive**:
+
+> ### 👉 [**Download CyberDragon OS ISO (Google Drive)**](https://drive.google.com/drive/folders/1y8OA3-vmN1Un2ud0crL7ew4U9vbjAv6F)
+
+Setelah download, tulis ke flashdisk pakai **Rufus** (mode *DD Image*) di Windows, atau `dd`
+di Linux — lihat [Cara pakai singkat](#cara-pakai-singkat) di bawah.
+
 ## 🚀 Hasil akhir
 
-- **`cyberdragon-os.iso`** — 4.7 GB, ISO 9660 hybrid (boot **BIOS + UEFI**, bisa `dd` ke USB).
-- Isi: `/live/filesystem.squashfs` (4.87 GB, zstd), initrd live, GRUB bertema, menu
+- **`cyberdragon-os.iso`** — 4,8 GB, ISO 9660 hybrid (boot **BIOS + UEFI**, bisa `dd` ke USB).
+- Isi: `/live/filesystem.squashfs` (zstd), initrd live, GRUB bertema, menu
   **Live / Live+Persistence / failsafe**.
-- Login live: user `zyr` (ganti sesuai punyamu).
+- Login live: user generik **`cyberdragon`** (tanpa data pribadi).
 
 ### Cara pakai singkat
 ```bash
