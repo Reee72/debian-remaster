@@ -1,0 +1,13 @@
+Package: cyberdragon-caido
+Version: 1.0.0
+Section: admin
+Priority: optional
+Architecture: all
+Maintainer: Reee72 <reee72@users.noreply.github.com>
+Depends: curl, ca-certificates, tar
+Recommends: libwebkit2gtk-4.1-0, libgtk-3-0, librsvg2-common
+Description: CyberDragon OS - pemasang Caido (proxy keamanan web)
+ Mengunduh Caido versi terbaru langsung dari sumber resmi caido.download
+ saat dipasang (tidak di-host ulang karena Caido proprietary), lalu
+ menaruhnya di /opt/caido. Menyediakan perintah 'caido' (GUI) dan
+ 'caido-cli'. Butuh koneksi internet saat 'apt install'.

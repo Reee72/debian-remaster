@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=AdaptixC2 Client
+Comment=Framework post-exploitation (uji berizin)
+Icon=security-high
+Exec=/usr/local/bin/adaptix-client
+Terminal=false
+Categories=X-Pentest;

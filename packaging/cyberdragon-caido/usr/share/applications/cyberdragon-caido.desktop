@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Caido
+Comment=Proxy keamanan web
+Icon=security-high
+Exec=/usr/local/bin/caido
+Terminal=false
+Categories=X-Pentest;

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+case "$1" in remove|purge)
+  rm -rf /opt/adaptixc2
+  rm -f /usr/local/bin/adaptix-client /usr/local/bin/adaptix-server
+  ;;
+esac
+exit 0

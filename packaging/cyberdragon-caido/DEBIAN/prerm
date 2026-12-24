@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+case "$1" in remove|purge)
+  rm -rf /opt/caido
+  rm -f /usr/local/bin/caido /usr/local/bin/caido-cli
+  ;;
+esac
+exit 0

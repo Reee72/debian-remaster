@@ -1,3 +1,41 @@
+Package: cyberdragon-adaptix
+Version: 1.0.0
+Architecture: all
+Maintainer: Reee72 <reee72@users.noreply.github.com>
+Depends: curl, ca-certificates
+Recommends: libqt6widgets6, libqt6network6, libqt6websockets6, libqt6gui6
+Filename: pool/main/cyberdragon-adaptix_1.0.0_all.deb
+Size: 1934
+MD5sum: 81bc83af5a91a511b3e01996549e831a
+SHA1: c418e0413b6994bf3a1408b6150f4618c7ac161d
+SHA256: 3d2c8c4197865c4e38e5d6f48b0d822d936ba3e89d7e1727681b19dc825cd876
+Section: admin
+Priority: optional
+Description: CyberDragon OS - pemasang AdaptixC2 (framework post-exploitation)
+ AdaptixC2 tidak merilis biner di GitHub, jadi paket ini mengunduh build
+ resmi dari paket Kali (adaptixc2) saat dipasang lalu menaruhnya di
+ /opt/adaptixc2. Menyediakan 'adaptix-client' dan 'adaptix-server'. Butuh
+ koneksi internet saat 'apt install'. Hanya untuk pengujian berizin.
+
+Package: cyberdragon-caido
+Version: 1.0.0
+Architecture: all
+Maintainer: Reee72 <reee72@users.noreply.github.com>
+Depends: curl, ca-certificates, tar
+Recommends: libwebkit2gtk-4.1-0, libgtk-3-0, librsvg2-common
+Filename: pool/main/cyberdragon-caido_1.0.0_all.deb
+Size: 1672
+MD5sum: 095a751de381b37f800bd0dda4af674e
+SHA1: 804135e766cc71d3f37e66129218cd0315194539
+SHA256: 9601b9349b4cd56121312c0db65651aa6fc032bd88f92bdb9fa9a999e91dda62
+Section: admin
+Priority: optional
+Description: CyberDragon OS - pemasang Caido (proxy keamanan web)
+ Mengunduh Caido versi terbaru langsung dari sumber resmi caido.download
+ saat dipasang (tidak di-host ulang karena Caido proprietary), lalu
+ menaruhnya di /opt/caido. Menyediakan perintah 'caido' (GUI) dan
+ 'caido-cli'. Butuh koneksi internet saat 'apt install'.
+
 Package: cyberdragon-customs
 Version: 1.1.0
 Architecture: all

@@ -1,0 +1,34 @@
+#!/bin/sh
+set -e
+[ "$1" = configure ] || exit 0
+BASE="http://http.kali.org/kali/pool/main/a/adaptixc2/"
+echo "cyberdragon-adaptix: mencari paket AdaptixC2 di mirror Kali ..."
+DEB=$(curl -fsSL "$BASE" 2>/dev/null | grep -oE 'adaptixc2_[^"<> ]*_amd64\.deb' | sort -V | uniq | tail -1)
+if [ -z "$DEB" ]; then
+  echo "cyberdragon-adaptix: gagal menghubungi mirror Kali (cek internet). Ulangi: sudo apt install --reinstall cyberdragon-adaptix"
+  exit 0
+fi
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT; cd "$TMP"
+echo "cyberdragon-adaptix: mengunduh $DEB ..."
+if curl -fL# "$BASE$DEB" -o a.deb; then
+  rm -rf /opt/adaptixc2; mkdir -p /opt/adaptixc2
+  dpkg-deb -x a.deb /opt/adaptixc2
+  CL=$(find /opt/adaptixc2 -type f -iname '*adaptixclient*' | head -1)
+  SV=$(find /opt/adaptixc2 -type f -iname '*adaptixserver*' | head -1)
+  if [ -n "$CL" ]; then
+    printf '#!/bin/sh\nexec "%s" "$@"\n' "$CL" > /usr/local/bin/adaptix-client
+    chmod 0755 /usr/local/bin/adaptix-client
+  fi
+  if [ -n "$SV" ]; then
+    printf '#!/bin/sh\nexec "%s" "$@"\n' "$SV" > /usr/local/bin/adaptix-server
+    chmod 0755 /usr/local/bin/adaptix-server
+  fi
+  echo "cyberdragon-adaptix: cek pustaka yang mungkin kurang ..."
+  if [ -n "$CL" ]; then
+    MISS=$(ldd "$CL" 2>/dev/null | grep -i 'not found' || true)
+    [ -n "$MISS" ] && { echo "  KURANG:"; echo "$MISS"; echo "  pasang paket Qt6 yang sesuai lalu ulangi."; } || echo "  (tidak ada yang kurang)"
+  fi
+fi
+command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database /usr/share/applications 2>/dev/null || true
+echo "cyberdragon-adaptix: selesai. Jalankan 'adaptix-client'."
+exit 0

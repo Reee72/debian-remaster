@@ -126,6 +126,17 @@ Rincian tiap tahap ada di folder [`docs/`](docs/). Urutan besarnya:
 | Bea Cukai, modul kernel, Tor + proxychains | ada | Bea Cukai & Tor (modul kernel lewat APT) |
 | Tool pentest | **belum disertakan** | ada |
 
+**Tool berat opsional (opsional, lewat repo):** Caido dan AdaptixC2 tidak ikut
+di ISO agar kecil. Setelah masuk desktop, pasang dari repo CyberDragon:
+
+```bash
+sudo apt update
+sudo apt install cyberdragon-caido     # proxy keamanan web (unduh dari caido.download)
+sudo apt install cyberdragon-adaptix   # AdaptixC2 (unduh paket Kali)
+```
+Keduanya paket *pemasang*: tool aslinya diunduh dari sumber resmi saat install,
+jadi butuh internet. Hanya untuk pengujian yang kamu punya izin sah.
+
 Keduanya **Live OS**: jalan langsung dari ISO/flashdisk, tanpa installer ke SSD. Edisi
 Ringan dirakit dari Debian bersih oleh `scripts/50-build-live-xfce.sh`. Login:
 `cyberdragon` / `cyberdragon`. File di-host di **Google Drive**:

@@ -41,7 +41,7 @@ find "$PKG" -name '*.service' -exec chmod 0644 {} +
 find "$PKG" -path '*/usr/share/*' -type f -exec chmod 0644 {} +
 
 echo ">> Build tiap paket .deb"
-for d in cyberdragon-launchers cyberdragon-dock cyberdragon-xfce cyberdragon-customs cyberdragon-kernel-dkms cyberdragon-desktop; do
+for d in cyberdragon-launchers cyberdragon-dock cyberdragon-xfce cyberdragon-customs cyberdragon-kernel-dkms cyberdragon-caido cyberdragon-adaptix cyberdragon-desktop; do
   ver=$(awk -F': ' '/^Version:/{print $2}' "$PKG/$d/DEBIAN/control")
   out="$POOL/${d}_${ver}_all.deb"
   # versi yang sudah pernah terbit tidak dibuat ulang, supaya hash-nya tetap

@@ -5,10 +5,10 @@ Codename: stable
 Architectures: amd64
 Components: main
 Description: CyberDragon OS - repo update resmi
-Date: Thu, 24 Dec 2026 12:17:00 GMT
+Date: Thu, 24 Dec 2026 12:48:33 GMT
 MD5Sum:
- 26a19fec6fb578b0d0b458cd82133c30             5056 main/binary-amd64/Packages
- a4ee8bbbffcf8aa946e4f8595acc3e0a             2278 main/binary-amd64/Packages.gz
+ 74f7ea0b631ea15a72e93182e5dc45f6             6699 main/binary-amd64/Packages
+ 2b66a60cb85e023ec1b30c2917daacfb             2881 main/binary-amd64/Packages.gz
 SHA256:
- 533eadf48dba52d0c0c3ecf949c56350169b6a9fa659f020415599da72c7bd3f             5056 main/binary-amd64/Packages
- 116c4cd6268f50299e7937b8be04915ea93b5c01d08568249996ba63a73eff66             2278 main/binary-amd64/Packages.gz
+ 4ccc7a7f2a4b563f2ef05b45c7abae9125b75a8b35f0f791d4a2f124bd4ceb79             6699 main/binary-amd64/Packages
+ 12df1d062aff6d0baf49000886a55c3761ff2e47e887f5c674fbdd23b6e358a3             2881 main/binary-amd64/Packages.gz

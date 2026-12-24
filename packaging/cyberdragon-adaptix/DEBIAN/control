@@ -1,0 +1,13 @@
+Package: cyberdragon-adaptix
+Version: 1.0.0
+Section: admin
+Priority: optional
+Architecture: all
+Maintainer: Reee72 <reee72@users.noreply.github.com>
+Depends: curl, ca-certificates
+Recommends: libqt6widgets6, libqt6network6, libqt6websockets6, libqt6gui6
+Description: CyberDragon OS - pemasang AdaptixC2 (framework post-exploitation)
+ AdaptixC2 tidak merilis biner di GitHub, jadi paket ini mengunduh build
+ resmi dari paket Kali (adaptixc2) saat dipasang lalu menaruhnya di
+ /opt/adaptixc2. Menyediakan 'adaptix-client' dan 'adaptix-server'. Butuh
+ koneksi internet saat 'apt install'. Hanya untuk pengujian berizin.

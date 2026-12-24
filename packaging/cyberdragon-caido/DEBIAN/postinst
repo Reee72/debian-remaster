@@ -1,0 +1,29 @@
+#!/bin/sh
+set -e
+[ "$1" = configure ] || exit 0
+echo "cyberdragon-caido: menghubungi caido.download ..."
+VER=$(curl -fsSL https://caido.download/releases/latest 2>/dev/null | sed -n 's/.*"version"[ ]*:[ ]*"\([^"]*\)".*/\1/p' | head -1)
+if [ -z "$VER" ]; then
+  echo "cyberdragon-caido: gagal menghubungi caido.download (cek internet). Ulangi: sudo apt install --reinstall cyberdragon-caido"
+  exit 0
+fi
+BASE="https://caido.download/releases/v$VER"
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT; cd "$TMP"
+echo "cyberdragon-caido: mengunduh Caido $VER (resmi) ..."
+if curl -fL# "$BASE/caido-desktop-v$VER-linux-x86_64.deb" -o d.deb; then
+  rm -rf /opt/caido; mkdir -p /opt/caido
+  dpkg-deb -x d.deb /opt/caido
+  BIN=$(find /opt/caido -type f -perm -u+x -iname 'caido*' ! -iname '*cli*' | head -1)
+  if [ -n "$BIN" ]; then
+    printf '#!/bin/sh\nexec "%s" "$@"\n' "$BIN" > /usr/local/bin/caido
+    chmod 0755 /usr/local/bin/caido
+  fi
+fi
+if curl -fL# "$BASE/caido-cli-v$VER-linux-x86_64.tar.gz" -o c.tgz; then
+  tar xzf c.tgz
+  C=$(find . -type f -iname 'caido-cli' | head -1)
+  [ -n "$C" ] && install -m755 "$C" /usr/local/bin/caido-cli
+fi
+command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database /usr/share/applications 2>/dev/null || true
+echo "cyberdragon-caido: selesai. GUI: ketik 'caido'. CLI: 'caido-cli'."
+exit 0
