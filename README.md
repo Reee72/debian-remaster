@@ -126,6 +126,21 @@ Release), jadi file di-host di **Google Drive**:
 Setelah download, tulis ke flashdisk pakai **Rufus** (mode *DD Image*) di Windows, atau `dd`
 di Linux — lihat [Cara pakai singkat](#cara-pakai-singkat) di bawah.
 
+## 💻 Install via terminal (dari GitHub)
+
+Selain dari ISO, fitur CyberDragon (dock, launcher tool, Bea Cukai, modul kernel) bisa
+dipasang ke **Debian 13 yang sudah ada** lewat satu baris perintah — menarik dari repo APT
+CyberDragon di GitHub:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/Reee72/debian-remaster/main/install.sh | sudo bash
+```
+
+Installer akan mendaftarkan repo APT, memasang `cyberdragon-desktop` (dock + launcher +
+Bea Cukai) dan modul kernel `cyberdragon` (DKMS). Setelah itu update cukup dengan
+`sudo apt update && sudo apt upgrade`. (Ini memasang **fitur**-nya, bukan OS dasar; untuk OS
+penuh gunakan ISO di atas.)
+
 ## 🚀 Hasil akhir
 
 - **`cyberdragon-os.iso`** — 4,8 GB, ISO 9660 hybrid (boot **BIOS + UEFI**, bisa `dd` ke USB).
