@@ -31,6 +31,8 @@ echo ">> Set izin file"
 # executable: wrapper launcher + binary customs
 chmod 0755 "$PKG/cyberdragon-launchers/usr/local/bin/"* \
            "$PKG/cyberdragon-customs/usr/local/bin/"*
+# maintainer scripts harus executable
+find "$PKG" \( -path '*/DEBIAN/postinst' -o -path '*/DEBIAN/prerm' -o -path '*/DEBIAN/postrm' -o -path '*/DEBIAN/preinst' \) -exec chmod 0755 {} +
 # non-executable lainnya
 find "$PKG" -path '*/DEBIAN/control' -exec chmod 0644 {} +
 find "$PKG" -name '*.desktop' -exec chmod 0644 {} +
@@ -38,7 +40,7 @@ find "$PKG" -name '*.service' -exec chmod 0644 {} +
 find "$PKG" -path '*/usr/share/*' -type f -exec chmod 0644 {} +
 
 echo ">> Build tiap paket .deb"
-for d in cyberdragon-launchers cyberdragon-dock cyberdragon-customs cyberdragon-desktop; do
+for d in cyberdragon-launchers cyberdragon-dock cyberdragon-customs cyberdragon-kernel-dkms cyberdragon-desktop; do
   ver=$(awk -F': ' '/^Version:/{print $2}' "$PKG/$d/DEBIAN/control")
   out="$POOL/${d}_${ver}_all.deb"
   dpkg-deb --root-owner-group --build "$PKG/$d" "$out"

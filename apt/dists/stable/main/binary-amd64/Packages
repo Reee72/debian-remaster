@@ -5,9 +5,9 @@ Maintainer: Reee72 <reee72@users.noreply.github.com>
 Depends: clamav, inotify-tools, libnotify-bin, attr
 Filename: pool/main/cyberdragon-customs_1.0.0_all.deb
 Size: 2164
-MD5sum: 9b715f073329e65fd74e6b80eaacce9e
-SHA1: 3dcc6ecff6153f0a5f89a73ad77687e0dfb6dec3
-SHA256: 7161f293fe7212dbb10f3495aa4f6d9068abf747116d25db5045d263eab5f2d5
+MD5sum: 5adc5c1d48d2ce0ca35410462695f72d
+SHA1: 706787c24101e8dc3ac8d3077b774024a7120202
+SHA256: d79e2a385e10e63687fda773b88f3c04e9d8dc6b7d252f9dd7146de9eb1f2799
 Section: admin
 Priority: optional
 Description: CyberDragon OS - Bea Cukai (pemindai unduhan)
@@ -24,9 +24,9 @@ Maintainer: Reee72 <reee72@users.noreply.github.com>
 Depends: cyberdragon-launchers (>= 1.0.0), cyberdragon-dock (>= 1.0.0), cyberdragon-customs (>= 1.0.0)
 Filename: pool/main/cyberdragon-desktop_1.0.0_all.deb
 Size: 694
-MD5sum: 86c61f92af2dd08aa46506b8f15be4fc
-SHA1: 4a140b66af274c8e9c02bdbc68f3ad7cfedbb70f
-SHA256: 7fd31f16080670a5e6d1d2f3c14feb1cfc2ddfd8319eecc8a8d854a7d261c109
+MD5sum: 1961e901060cb5282bb36d938f6449df
+SHA1: 30737533e1747a507bca722d7e205197d75d7e5b
+SHA256: 9c66667974baf1e41649cd70f190441daa89ac1eb54711812c3aa01599479354
 Section: metapackages
 Priority: optional
 Description: CyberDragon OS - meta paket desktop
@@ -40,10 +40,10 @@ Architecture: all
 Maintainer: Reee72 <reee72@users.noreply.github.com>
 Depends: gnome-shell
 Filename: pool/main/cyberdragon-dock_1.0.0_all.deb
-Size: 257378
-MD5sum: 672e8811e6b38ad7baf68e2cea0b9b4c
-SHA1: 8992bd56173c6474472dda9d9833876173baec35
-SHA256: c0890f3e6393c3111d3bd13b5658b772544a1828b5537a8493aa3e5c5d006898
+Size: 257398
+MD5sum: 7445c97299eb8e46f0aca9e0336e1acf
+SHA1: 3c4b51f7259c2876818c9dbfb6f9e587ab1bcd3a
+SHA256: c6fbcf6eaa7f28dd8b0cd5fdf5ce0c41e4cc2860328a9a8b832dead855fbd4a4
 Section: gnome
 Priority: optional
 Description: CyberDragon OS - dock magnifikasi ala macOS
@@ -53,6 +53,26 @@ Description: CyberDragon OS - dock magnifikasi ala macOS
  Repair). Termasuk ikon kategori dan emblem di /usr/share/cyberdragon.
  Catatan: setelah update, logout/login agar GNOME Shell memuat versi baru.
 
+Package: cyberdragon-kernel-dkms
+Version: 1.0.0
+Architecture: all
+Maintainer: Reee72 <reee72@users.noreply.github.com>
+Depends: dkms
+Recommends: linux-headers-amd64 | linux-headers-generic
+Filename: pool/main/cyberdragon-kernel-dkms_1.0.0_all.deb
+Size: 2340
+MD5sum: 345f67c67c47e9ec37aa93c04adab3ed
+SHA1: f8cc2766ff0ebc46c010d390eee186a5fa4b5dea
+SHA256: 5e78fe78aee5dd3fde41ae7b7a92afa7166bf66a51dedf87ccb14d1de57f0907
+Section: kernel
+Priority: optional
+Description: CyberDragon OS - modul kernel bertema (DKMS)
+ Modul kernel (LKM) buatan CyberDragon OS yang dibangun otomatis lewat DKMS
+ untuk kernel yang terpasang. Saat dimuat, modul mencetak banner naga ke log
+ kernel (dmesg) dan menyediakan /proc/cyberdragon berisi info OS. Contoh nyata
+ pemrograman ruang-kernel, terdistribusi via APT dan di-rebuild otomatis setiap
+ kernel diperbarui.
+
 Package: cyberdragon-launchers
 Version: 1.0.0
 Architecture: all
@@ -61,9 +81,9 @@ Depends: xterm
 Recommends: nmap, metasploit-framework, rustscan, sleuthkit, autopsy
 Filename: pool/main/cyberdragon-launchers_1.0.0_all.deb
 Size: 1558
-MD5sum: 24b16c283a9851a2c616be50c327c7c3
-SHA1: 08944ac678d45eaeb9a26f927bfad3ade6736a23
-SHA256: 167c9d4bd2b28bb213dc2834252eaad6f24b19fe27804fbadabfac8d0f59074d
+MD5sum: c5dca08a688c6f39b92e6df0234c5322
+SHA1: b2246b42d6a9d32ae6768f2e31f93e9946002d60
+SHA256: 018bb493f68e01152b100b3851f49fa50d43d27f6ed890a3901e3d56accd5d6f
 Section: utils
 Priority: optional
 Description: CyberDragon OS - launcher dobel-klik tool pentest CLI

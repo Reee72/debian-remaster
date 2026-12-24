@@ -1,0 +1,16 @@
+#!/bin/bash
+set -e
+NAME=cyberdragon
+VER=1.0.0
+if [ "$1" = "configure" ]; then
+    dkms add -m "$NAME" -v "$VER" 2>/dev/null || true
+    if dkms build -m "$NAME" -v "$VER"; then
+        dkms install -m "$NAME" -v "$VER" 2>/dev/null || true
+        echo "$NAME" > /etc/modules-load.d/$NAME.conf
+        modprobe "$NAME" 2>/dev/null || true
+        echo "cyberdragon: modul kernel terpasang & dimuat."
+    else
+        echo "cyberdragon: DKMS build gagal - pasang header dulu: apt install linux-headers-amd64" >&2
+    fi
+fi
+exit 0

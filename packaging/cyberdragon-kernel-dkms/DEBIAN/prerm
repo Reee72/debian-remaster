@@ -1,0 +1,11 @@
+#!/bin/bash
+NAME=cyberdragon
+VER=1.0.0
+case "$1" in
+  remove|upgrade|deconfigure)
+    modprobe -r "$NAME" 2>/dev/null || true
+    rm -f /etc/modules-load.d/$NAME.conf
+    dkms remove -m "$NAME" -v "$VER" --all 2>/dev/null || true
+    ;;
+esac
+exit 0

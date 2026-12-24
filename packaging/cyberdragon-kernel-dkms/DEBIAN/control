@@ -1,0 +1,14 @@
+Package: cyberdragon-kernel-dkms
+Version: 1.0.0
+Section: kernel
+Priority: optional
+Architecture: all
+Maintainer: Reee72 <reee72@users.noreply.github.com>
+Depends: dkms
+Recommends: linux-headers-amd64 | linux-headers-generic
+Description: CyberDragon OS - modul kernel bertema (DKMS)
+ Modul kernel (LKM) buatan CyberDragon OS yang dibangun otomatis lewat DKMS
+ untuk kernel yang terpasang. Saat dimuat, modul mencetak banner naga ke log
+ kernel (dmesg) dan menyediakan /proc/cyberdragon berisi info OS. Contoh nyata
+ pemrograman ruang-kernel, terdistribusi via APT dan di-rebuild otomatis setiap
+ kernel diperbarui.
