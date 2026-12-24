@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Sleuth Kit
+Icon=drive-harddisk
+Exec=/usr/local/bin/cd-sleuthkit
+Terminal=false
+Categories=X-Pentest;

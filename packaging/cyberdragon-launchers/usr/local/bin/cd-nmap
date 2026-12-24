@@ -1,0 +1,2 @@
+#!/bin/bash
+exec xterm -fa Monospace -fs 11 -bg black -fg "#22d3ee" -title "Nmap" -e bash -c 'echo "== Nmap network scanner =="; nmap --version; echo; echo "Usage: nmap [options] <target>"; echo; exec bash'

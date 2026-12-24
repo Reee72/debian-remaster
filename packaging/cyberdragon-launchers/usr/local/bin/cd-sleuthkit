@@ -1,0 +1,2 @@
+#!/bin/bash
+exec xterm -fa Monospace -fs 11 -bg black -fg "#22d3ee" -title "Sleuth Kit" -e bash -c 'echo "== The Sleuth Kit =="; mmls -V; echo; echo "Tools: mmls fls icat fsstat blkcat ils istat"; echo; exec bash'

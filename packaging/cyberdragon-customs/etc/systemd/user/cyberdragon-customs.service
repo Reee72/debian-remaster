@@ -1,0 +1,10 @@
+[Unit]
+Description=CyberDragon Bea Cukai - pemindai unduhan
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/local/bin/cyberdragon-customs-watch
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

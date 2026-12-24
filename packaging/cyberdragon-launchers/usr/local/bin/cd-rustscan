@@ -1,0 +1,2 @@
+#!/bin/bash
+exec xterm -fa Monospace -fs 11 -bg black -fg "#22d3ee" -title "RustScan" -e bash -c 'echo "== RustScan =="; rustscan --version; echo; echo "Usage: rustscan -a <target>"; echo; exec bash'

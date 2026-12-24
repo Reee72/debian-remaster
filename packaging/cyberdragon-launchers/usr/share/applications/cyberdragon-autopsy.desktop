@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Autopsy
+Icon=drive-harddisk
+Exec=/usr/local/bin/cd-autopsy
+Terminal=false
+Categories=X-Pentest;

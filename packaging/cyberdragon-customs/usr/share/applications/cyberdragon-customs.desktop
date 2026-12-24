@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Bea Cukai (Download Scanner)
+Comment=Aktif/nonaktifkan pemindaian unduhan CyberDragon
+Exec=bash -c 'if [ "$(cyberdragon-customs status)" = active ]; then cyberdragon-customs off; else cyberdragon-customs on; fi; notify-send "Bea Cukai" "Status: $(cyberdragon-customs status)"'
+Icon=security-high
+Terminal=false
+Categories=System;Security;Settings;

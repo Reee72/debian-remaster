@@ -1,0 +1,8 @@
+#!/bin/bash
+SVC=cyberdragon-customs.service
+case "$1" in
+  on)  systemctl --user enable --now  $SVC && echo "Bea Cukai: AKTIF";;
+  off) systemctl --user disable --now $SVC && echo "Bea Cukai: NONAKTIF";;
+  status) systemctl --user is-active $SVC;;
+  *) echo "pemakaian: cyberdragon-customs {on|off|status}";;
+esac

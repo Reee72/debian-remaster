@@ -1,0 +1,11 @@
+Package: cyberdragon-desktop
+Version: 1.0.0
+Section: metapackages
+Priority: optional
+Architecture: all
+Maintainer: Reee72 <reee72@users.noreply.github.com>
+Depends: cyberdragon-launchers (>= 1.0.0), cyberdragon-dock (>= 1.0.0), cyberdragon-customs (>= 1.0.0)
+Description: CyberDragon OS - meta paket desktop
+ Meta paket yang menarik seluruh komponen kustom CyberDragon OS: launcher tool
+ pentest, dock magnifikasi, dan fitur Bea Cukai. Install paket ini untuk
+ mendapatkan semua fitur sekaligus, dan 'apt upgrade' untuk memperbaruinya.

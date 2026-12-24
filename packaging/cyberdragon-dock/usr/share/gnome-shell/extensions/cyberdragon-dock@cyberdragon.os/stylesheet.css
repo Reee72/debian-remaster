@@ -1,0 +1,96 @@
+.cd-dock {
+    background-color: rgba(8, 12, 18, 0.82);
+    border: 1px solid rgba(0, 220, 190, 0.35);
+    border-radius: 18px;
+    padding: 8px 6px;
+    spacing: 8px;
+}
+
+.cd-dock-item {
+    border-radius: 12px;
+    padding: 6px;
+    transition-duration: 160ms;
+}
+
+.cd-dock-item:hover {
+    background-color: rgba(0, 220, 190, 0.22);
+}
+
+/* category slots: faint at rest (so the hover target is visible even
+   though the icon itself is hidden until hovered) */
+.cd-cat {
+    border: 1px solid transparent;
+}
+
+.cd-cat:hover {
+    border-color: rgba(0, 220, 190, 0.55);
+    background-color: rgba(0, 220, 190, 0.20);
+}
+
+.cd-dock-sep {
+    height: 1px;
+    background-color: rgba(0, 220, 190, 0.30);
+    margin: 4px 8px;
+}
+
+.cd-flyout {
+    background-color: rgba(8, 12, 18, 0.96);
+    border: 1px solid rgba(0, 220, 190, 0.45);
+    border-radius: 14px;
+    padding: 8px;
+    spacing: 2px;
+    min-width: 230px;
+    box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.5);
+}
+
+.cd-flyout-title {
+    color: #00e6c3;
+    font-weight: bold;
+    font-size: 12px;
+    text-align: left;
+    padding: 2px 8px 8px 8px;
+}
+
+.cd-flyout-row {
+    border-radius: 9px;
+    padding: 6px 8px;
+    transition-duration: 120ms;
+}
+
+.cd-flyout-row:hover {
+    background-color: rgba(0, 220, 190, 0.25);
+}
+
+.cd-flyout-icon {
+    margin-right: 10px;
+}
+
+.cd-flyout-label {
+    color: #e6f6f2;
+    font-size: 12px;
+    text-align: left;
+}
+
+.cd-flyout-empty {
+    color: #8899aa;
+    text-align: left;
+    padding: 4px 8px;
+}
+
+.cd-trigger {
+    background-color: transparent;
+}
+
+.cd-handle {
+    background-color: rgba(8, 12, 18, 0.9);
+    border: 1px solid rgba(0, 220, 190, 0.5);
+    border-right-width: 0;
+    border-radius: 14px 0 0 14px;
+    padding: 10px 4px 10px 8px;
+    box-shadow: -2px 0 12px 0 rgba(0, 0, 0, 0.45);
+}
+
+.cd-handle:hover {
+    background-color: rgba(0, 220, 190, 0.25);
+    border-color: rgba(0, 220, 190, 0.85);
+}

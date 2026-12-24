@@ -1,0 +1,2 @@
+#!/bin/bash
+exec xterm -fa Monospace -fs 11 -bg black -fg "#22d3ee" -title "Autopsy" -e bash -c 'echo "== Autopsy forensic browser =="; echo "Open the shown URL in a browser:"; autopsy; exec bash'

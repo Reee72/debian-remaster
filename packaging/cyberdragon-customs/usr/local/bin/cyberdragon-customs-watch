@@ -1,0 +1,27 @@
+#!/bin/bash
+BROWSER="$HOME/BrowserStorage"; MAIN="$HOME/Storage"; QUAR="$HOME/Quarantine"; MARK="user.beacukai"
+mkdir -p "$BROWSER" "$MAIN" "$QUAR"
+notify(){ command -v notify-send >/dev/null && notify-send -a "Bea Cukai" "$@"; }
+is_partial(){ case "$1" in *.part|*.crdownload|*.tmp|*.partial) return 0;; *) return 1;; esac; }
+scan_gate(){
+  local f="$1" b; b="$(basename "$f")"; [ -f "$f" ] || return
+  is_partial "$b" && return; sleep 1
+  notify "🔍 Memindai" "$b sedang diperiksa…"
+  if clamscan --no-summary --infected "$f" | grep -q "FOUND"; then
+     mv -f "$f" "$QUAR/" 2>/dev/null; notify -u critical "⛔ DITAHAN Bea Cukai" "$b berbahaya → dikarantina."
+  else
+     setfattr -n "$MARK" -v ok "$f" 2>/dev/null; mv -f "$f" "$MAIN/" 2>/dev/null
+     notify "✅ LOLOS Bea Cukai" "$b aman → Storage utama."
+  fi
+}
+pull_back(){
+  local f="$1" b; b="$(basename "$f")"; [ -f "$f" ] || return
+  is_partial "$b" && return
+  getfattr -n "$MARK" "$f" >/dev/null 2>&1 && return
+  notify "↩️ Lewat Bea Cukai dulu" "$b diperiksa sebelum boleh di Storage."
+  mv -f "$f" "$BROWSER/" 2>/dev/null
+}
+notify "🛡️ Bea Cukai aktif" "Unduhan & transfer diperiksa sebelum masuk Storage utama."
+( inotifywait -m -q -e close_write -e moved_to --format '%w%f' "$BROWSER" | while read -r f; do scan_gate "$f"; done ) &
+( inotifywait -m -q -e close_write -e moved_to --format '%w%f' "$MAIN"    | while read -r f; do pull_back "$f"; done ) &
+wait

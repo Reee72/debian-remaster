@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=RustScan
+Icon=network-wired
+Exec=/usr/local/bin/cd-rustscan
+Terminal=false
+Categories=X-Pentest;

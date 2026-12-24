@@ -1,0 +1,74 @@
+Package: cyberdragon-customs
+Version: 1.0.0
+Architecture: all
+Maintainer: Reee72 <reee72@users.noreply.github.com>
+Depends: clamav, inotify-tools, libnotify-bin, attr
+Filename: pool/main/cyberdragon-customs_1.0.0_all.deb
+Size: 2164
+MD5sum: 9b715f073329e65fd74e6b80eaacce9e
+SHA1: 3dcc6ecff6153f0a5f89a73ad77687e0dfb6dec3
+SHA256: 7161f293fe7212dbb10f3495aa4f6d9068abf747116d25db5045d263eab5f2d5
+Section: admin
+Priority: optional
+Description: CyberDragon OS - Bea Cukai (pemindai unduhan)
+ Fitur opsional yang memeriksa setiap file masuk sebelum boleh berada di Storage
+ utama. Unduhan & transfer mendarat di BrowserStorage, dipindai ClamAV; file aman
+ ditandai (xattr) dan dipindah ke Storage, file berbahaya ke Quarantine. Menutup
+ jalur bypass: file yang dipindah manual ke Storage tanpa tanda akan ditarik balik
+ untuk diperiksa. Aktif/nonaktif lewat perintah 'cyberdragon-customs on|off'.
+
+Package: cyberdragon-desktop
+Version: 1.0.0
+Architecture: all
+Maintainer: Reee72 <reee72@users.noreply.github.com>
+Depends: cyberdragon-launchers (>= 1.0.0), cyberdragon-dock (>= 1.0.0), cyberdragon-customs (>= 1.0.0)
+Filename: pool/main/cyberdragon-desktop_1.0.0_all.deb
+Size: 694
+MD5sum: 86c61f92af2dd08aa46506b8f15be4fc
+SHA1: 4a140b66af274c8e9c02bdbc68f3ad7cfedbb70f
+SHA256: 7fd31f16080670a5e6d1d2f3c14feb1cfc2ddfd8319eecc8a8d854a7d261c109
+Section: metapackages
+Priority: optional
+Description: CyberDragon OS - meta paket desktop
+ Meta paket yang menarik seluruh komponen kustom CyberDragon OS: launcher tool
+ pentest, dock magnifikasi, dan fitur Bea Cukai. Install paket ini untuk
+ mendapatkan semua fitur sekaligus, dan 'apt upgrade' untuk memperbaruinya.
+
+Package: cyberdragon-dock
+Version: 1.0.0
+Architecture: all
+Maintainer: Reee72 <reee72@users.noreply.github.com>
+Depends: gnome-shell
+Filename: pool/main/cyberdragon-dock_1.0.0_all.deb
+Size: 257378
+MD5sum: 672e8811e6b38ad7baf68e2cea0b9b4c
+SHA1: 8992bd56173c6474472dda9d9833876173baec35
+SHA256: c0890f3e6393c3111d3bd13b5658b772544a1828b5537a8493aa3e5c5d006898
+Section: gnome
+Priority: optional
+Description: CyberDragon OS - dock magnifikasi ala macOS
+ Ekstensi GNOME Shell CyberDragon Dock: dock tepi-kanan yang auto-hide dengan
+ emblem naga, ikon magnifikasi "maju" ala macOS, dan flyout menu per kategori
+ (Cyber Destruction, Cyber Eksploring, Cyber Fusion, Cyber RevySystem, Cyber
+ Repair). Termasuk ikon kategori dan emblem di /usr/share/cyberdragon.
+ Catatan: setelah update, logout/login agar GNOME Shell memuat versi baru.
+
+Package: cyberdragon-launchers
+Version: 1.0.0
+Architecture: all
+Maintainer: Reee72 <reee72@users.noreply.github.com>
+Depends: xterm
+Recommends: nmap, metasploit-framework, rustscan, sleuthkit, autopsy
+Filename: pool/main/cyberdragon-launchers_1.0.0_all.deb
+Size: 1558
+MD5sum: 24b16c283a9851a2c616be50c327c7c3
+SHA1: 08944ac678d45eaeb9a26f927bfad3ade6736a23
+SHA256: 167c9d4bd2b28bb213dc2834252eaad6f24b19fe27804fbadabfac8d0f59074d
+Section: utils
+Priority: optional
+Description: CyberDragon OS - launcher dobel-klik tool pentest CLI
+ Membuat ikon aplikasi (.desktop) sehingga tool CLI seperti nmap, Metasploit,
+ RustScan, Sleuth Kit, dan Autopsy bisa dijalankan cukup dengan dobel-klik.
+ Tiap launcher membuka terminal bertema dan langsung menjalankan tool-nya.
+ Launcher muncul di kategori dock "Cyber Destruction".
+

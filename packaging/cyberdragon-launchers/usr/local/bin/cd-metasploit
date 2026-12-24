@@ -1,0 +1,2 @@
+#!/bin/bash
+exec xterm -fa Monospace -fs 11 -bg black -fg "#ff5555" -title "Metasploit" -e bash -c 'msfconsole; exec bash'

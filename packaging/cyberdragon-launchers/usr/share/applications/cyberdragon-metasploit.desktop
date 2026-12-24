@@ -1,0 +1,8 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Metasploit
+Icon=security-high
+Exec=/usr/local/bin/cd-metasploit
+Terminal=false
+Categories=X-Pentest;

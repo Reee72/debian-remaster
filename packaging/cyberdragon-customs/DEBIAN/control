@@ -1,0 +1,13 @@
+Package: cyberdragon-customs
+Version: 1.0.0
+Section: admin
+Priority: optional
+Architecture: all
+Maintainer: Reee72 <reee72@users.noreply.github.com>
+Depends: clamav, inotify-tools, libnotify-bin, attr
+Description: CyberDragon OS - Bea Cukai (pemindai unduhan)
+ Fitur opsional yang memeriksa setiap file masuk sebelum boleh berada di Storage
+ utama. Unduhan & transfer mendarat di BrowserStorage, dipindai ClamAV; file aman
+ ditandai (xattr) dan dipindah ke Storage, file berbahaya ke Quarantine. Menutup
+ jalur bypass: file yang dipindah manual ke Storage tanpa tanda akan ditarik balik
+ untuk diperiksa. Aktif/nonaktif lewat perintah 'cyberdragon-customs on|off'.

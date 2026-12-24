@@ -1,0 +1,13 @@
+Package: cyberdragon-dock
+Version: 1.0.0
+Section: gnome
+Priority: optional
+Architecture: all
+Maintainer: Reee72 <reee72@users.noreply.github.com>
+Depends: gnome-shell
+Description: CyberDragon OS - dock magnifikasi ala macOS
+ Ekstensi GNOME Shell CyberDragon Dock: dock tepi-kanan yang auto-hide dengan
+ emblem naga, ikon magnifikasi "maju" ala macOS, dan flyout menu per kategori
+ (Cyber Destruction, Cyber Eksploring, Cyber Fusion, Cyber RevySystem, Cyber
+ Repair). Termasuk ikon kategori dan emblem di /usr/share/cyberdragon.
+ Catatan: setelah update, logout/login agar GNOME Shell memuat versi baru.
