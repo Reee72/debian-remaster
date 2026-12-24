@@ -48,6 +48,8 @@ hanya dipakai untuk tool yang memang tidak ada di Debian.
 | **Wi-Fi** | Firmware Intel/Realtek/Atheros/Broadcom/MediaTek (siap di hardware asli) |
 | **Bea Cukai** | Pemindai unduhan: file masuk storage browser → scan ClamAV → aman ke storage utama, bahaya ke karantina (opsional, bisa ON/OFF) |
 | **Distribusi** | **Live ISO hybrid (BIOS+UEFI)** + **persistence** di flashdisk; akun generik `cyberdragon` (tanpa data pribadi) |
+| **Update** | Repo APT resmi (GitHub Pages) → `sudo apt update && sudo apt upgrade`; fitur dikirim lewat paket `.deb` tanpa rebuild ISO |
+| **Kernel** | Kernel Debian stok + **modul kernel kustom** `cyberdragon` (LKM via DKMS): banner di `dmesg` + `/proc/cyberdragon` |
 
 ## 📸 Sekilas
 
@@ -73,7 +75,9 @@ cyberdragon-os/
 │   ├── 08-build-iso-live-persistence.md
 │   ├── 09-instalasi-pemakaian.md ← flash USB, persistence, boot, akun generik
 │   ├── 10-daftar-script.md       ← tiap script: judul + isinya
-│   └── 11-bea-cukai.md           ← fitur pemindai unduhan + RISIKO
+│   ├── 11-bea-cukai.md           ← fitur pemindai unduhan + RISIKO
+│   ├── 12-update-apt.md          ← sistem update APT (sudo apt upgrade)
+│   └── 13-modul-kernel.md        ← modul kernel cyberdragon (LKM via DKMS)
 ├── config/                       ← konfigurasi ASLI dari sistem
 │   ├── sources.list              ← mirror Kartolo (Debian murni)
 │   ├── sources.list.d/kali.list  ← repo Kali (signed-by)
@@ -87,7 +91,9 @@ cyberdragon-os/
 │       ├── extension.js
 │       ├── metadata.json
 │       └── stylesheet.css
-├── scripts/                      ← 26 script build berurutan (01 → 30)
+├── packaging/                    ← sumber paket .deb (launchers, dock, customs, kernel, meta)
+├── apt/                          ← repo APT siap-serve (pool + dists) → GitHub Pages
+├── scripts/                      ← script build berurutan (01 → 40)
 └── assets/                       ← logo, ikon kategori, screenshot
 ```
 
@@ -107,6 +113,8 @@ Rincian tiap tahap ada di folder [`docs/`](docs/). Urutan besarnya:
 8. **Build ISO live + persistence** — `mksquashfs` + `grub-mkrescue`. → [`docs/08`](docs/08-build-iso-live-persistence.md)
 9. **Instalasi & pemakaian** — flash ke USB, atur persistence, boot. → [`docs/09`](docs/09-instalasi-pemakaian.md)
 10. **Fitur Bea Cukai** — pemindai unduhan (storage browser → scan → storage utama/karantina) + **risiko**. → [`docs/11`](docs/11-bea-cukai.md)
+11. **Sistem update APT** — repo `.deb` di GitHub Pages, update lewat `sudo apt upgrade`. → [`docs/12`](docs/12-update-apt.md)
+12. **Modul kernel** — LKM `cyberdragon` via DKMS (bukti kustomisasi kernel). → [`docs/13`](docs/13-modul-kernel.md)
 
 ## ⬇️ Download ISO
 
