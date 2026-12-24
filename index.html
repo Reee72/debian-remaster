@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberDragon OS</title>
+<style>
+  body{margin:0;background:#07090f;color:#d7e3ea;font-family:system-ui,Segoe UI,Roboto,sans-serif;
+       display:flex;min-height:100vh;align-items:center;justify-content:center;text-align:center}
+  .wrap{max-width:640px;padding:40px 24px}
+  h1{color:#22d3ee;letter-spacing:2px;margin:.2em 0}
+  a{color:#22d3ee}
+  code{background:#111826;color:#7ee7f5;padding:2px 6px;border-radius:4px;font-size:.9em}
+  .card{background:#0d1320;border:1px solid #1d2a3a;border-radius:12px;padding:20px;margin-top:22px;text-align:left}
+  .btn{display:inline-block;margin-top:14px;background:#22d3ee;color:#07090f;font-weight:700;
+       text-decoration:none;padding:10px 18px;border-radius:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🐉 CyberDragon OS</h1>
+  <p>Remaster Debian 13 bertema naga-cyber untuk pentest &amp; forensik.</p>
+  <a class="btn" href="https://github.com/Reee72/debian-remaster">Lihat di GitHub</a>
+
+  <div class="card">
+    <h3>🔄 Repo update (APT)</h3>
+    <p>Daftarkan sekali, lalu update lewat <code>sudo apt</code>:</p>
+<pre><code>echo "deb [trusted=yes] https://reee72.github.io/debian-remaster/apt stable main" \
+  | sudo tee /etc/apt/sources.list.d/cyberdragon.list
+sudo apt update
+sudo apt install cyberdragon-desktop</code></pre>
+  </div>
+</div>
+</body>
+</html>
