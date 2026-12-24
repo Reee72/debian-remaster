@@ -112,16 +112,16 @@ Description: CyberDragon OS - modul kernel bertema (DKMS)
  kernel diperbarui.
 
 Package: cyberdragon-launchers
-Version: 1.0.0
+Version: 1.1.0
 Architecture: all
 Maintainer: Reee72 <reee72@users.noreply.github.com>
 Depends: xterm
-Recommends: nmap, metasploit-framework, rustscan, sleuthkit, autopsy
-Filename: pool/main/cyberdragon-launchers_1.0.0_all.deb
-Size: 1558
-MD5sum: c5dca08a688c6f39b92e6df0234c5322
-SHA1: b2246b42d6a9d32ae6768f2e31f93e9946002d60
-SHA256: 018bb493f68e01152b100b3851f49fa50d43d27f6ed890a3901e3d56accd5d6f
+Recommends: nmap, metasploit-framework, rustscan, sleuthkit, autopsy, cyberdragon-caido, cyberdragon-adaptix
+Filename: pool/main/cyberdragon-launchers_1.1.0_all.deb
+Size: 1572
+MD5sum: cc9d534670768210447beec1534f8fc8
+SHA1: 080697f32c465a0bb288532dd1e12445810407ed
+SHA256: bd3187057ee439e3365adcdccd38b4724dc7c2385609de6c8ebdf923016b1636
 Section: utils
 Priority: optional
 Description: CyberDragon OS - launcher dobel-klik tool pentest CLI

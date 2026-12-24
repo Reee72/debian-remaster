@@ -1,11 +1,11 @@
 Package: cyberdragon-launchers
-Version: 1.0.0
+Version: 1.1.0
 Section: utils
 Priority: optional
 Architecture: all
 Maintainer: Reee72 <reee72@users.noreply.github.com>
 Depends: xterm
-Recommends: nmap, metasploit-framework, rustscan, sleuthkit, autopsy
+Recommends: nmap, metasploit-framework, rustscan, sleuthkit, autopsy, cyberdragon-caido, cyberdragon-adaptix
 Description: CyberDragon OS - launcher dobel-klik tool pentest CLI
  Membuat ikon aplikasi (.desktop) sehingga tool CLI seperti nmap, Metasploit,
  RustScan, Sleuth Kit, dan Autopsy bisa dijalankan cukup dengan dobel-klik.
