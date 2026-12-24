@@ -1,13 +1,13 @@
 Package: cyberdragon-customs
-Version: 1.0.0
+Version: 1.1.0
 Architecture: all
 Maintainer: Reee72 <reee72@users.noreply.github.com>
-Depends: clamav, inotify-tools, libnotify-bin, attr
-Filename: pool/main/cyberdragon-customs_1.0.0_all.deb
-Size: 2164
-MD5sum: 5adc5c1d48d2ce0ca35410462695f72d
-SHA1: 706787c24101e8dc3ac8d3077b774024a7120202
-SHA256: d79e2a385e10e63687fda773b88f3c04e9d8dc6b7d252f9dd7146de9eb1f2799
+Depends: clamav, clamav-freshclam, inotify-tools, libnotify-bin, attr
+Filename: pool/main/cyberdragon-customs_1.1.0_all.deb
+Size: 2556
+MD5sum: ed8f8b3179d93f47f1caf6952c1f08f4
+SHA1: 9133b2c70912cab4f6fc4cd2eb5b5933d2ececf5
+SHA256: a37a3573eaae24d8bd6804547a815793387dcc77307411518e344d9413ad21b8
 Section: admin
 Priority: optional
 Description: CyberDragon OS - Bea Cukai (pemindai unduhan)
@@ -35,15 +35,15 @@ Description: CyberDragon OS - meta paket desktop
  mendapatkan semua fitur sekaligus, dan 'apt upgrade' untuk memperbaruinya.
 
 Package: cyberdragon-dock
-Version: 1.0.0
+Version: 1.1.0
 Architecture: all
 Maintainer: Reee72 <reee72@users.noreply.github.com>
 Depends: gnome-shell
-Filename: pool/main/cyberdragon-dock_1.0.0_all.deb
-Size: 257398
-MD5sum: 7445c97299eb8e46f0aca9e0336e1acf
-SHA1: 3c4b51f7259c2876818c9dbfb6f9e587ab1bcd3a
-SHA256: c6fbcf6eaa7f28dd8b0cd5fdf5ce0c41e4cc2860328a9a8b832dead855fbd4a4
+Filename: pool/main/cyberdragon-dock_1.1.0_all.deb
+Size: 257386
+MD5sum: 40c3cb855d8f652fff90bcc5e761fd0f
+SHA1: bddb2c38fb85075d9a93352aa2e0104543423f75
+SHA256: 6599271cd614c95d2b2e9a11c0d7ba45172b39838f06ed53f184622e448f49c6
 Section: gnome
 Priority: optional
 Description: CyberDragon OS - dock magnifikasi ala macOS
@@ -91,4 +91,20 @@ Description: CyberDragon OS - launcher dobel-klik tool pentest CLI
  RustScan, Sleuth Kit, dan Autopsy bisa dijalankan cukup dengan dobel-klik.
  Tiap launcher membuka terminal bertema dan langsung menjalankan tool-nya.
  Launcher muncul di kategori dock "Cyber Destruction".
+
+Package: cyberdragon-xfce
+Version: 2.0.0
+Architecture: all
+Maintainer: Reee72 <reee72@users.noreply.github.com>
+Depends: xfce4-session, xfce4-panel, xfce4-settings, xfwm4, xfdesktop4, xfce4-terminal, xfce4-whiskermenu-plugin, xfce4-pulseaudio-plugin, xfce4-power-manager, xfce4-power-manager-plugins, thunar, lightdm, lightdm-gtk-greeter, arc-theme, papirus-icon-theme, python3-gi, python3-gi-cairo, gir1.2-gtk-3.0, x11-xserver-utils
+Filename: pool/main/cyberdragon-xfce_2.0.0_all.deb
+Size: 3212910
+MD5sum: 4e629599cee4e073fdd64475523d7f09
+SHA1: d8e5327d15d587aa0a0a3926acfcb8911d00b285
+SHA256: 07c962b214e13088907bb608f3b4b4256f479eb7119e6a83a97ae7d5b51e222d
+Section: xfce
+Priority: optional
+Description: CyberDragon OS - desktop ringan XFCE
+ Tampilan CyberDragon di atas XFCE: top bar hitam, menu, dock naga di tepi
+ kanan, tema Arc-Dark dan layar login naga. Pengganti ringan desktop GNOME.
 

@@ -12,21 +12,14 @@ seluruh resep build, dokumentasi, dan paket update.
 - **ISO final (GNOME, ~4,8 GB):** di VM `~/Downloads/cyberdragon-os.iso` + **Google Drive** (link tombol di README)
 
 ## Status SEKARANG
-- **GNOME CyberDragon: JALAN & lengkap** — semua fitur sudah teruji (dipakai untuk presentasi).
-- **XFCE**: terinstall sebagai eksperimen (belum selesai). **GNOME sudah dipulihkan sebagai default** (GDM).
-- **Snapshot VirtualBox `sebelum-xfce`** = titik pulih VM yang aman.
-
-### Bug yang perlu diperbaiki (efek samping eksperimen XFCE)
-Plank nyasar muncul di bawah GNOME. Perbaiki:
-```bash
-pkill plank
-sudo rm -f /etc/xdg/autostart/cyberdragon-xfce.desktop /etc/xdg/autostart/plank.desktop
-```
+- **VM utama masih GNOME**, tidak diubah. Titik pulih: snapshot `gnome-final` (dan `sebelum-xfce`).
+- **Edisi Ringan XFCE** dirakit terpisah oleh `scripts/50-build-live-xfce.sh`, lihat `docs/14`.
+- ISO GNOME lama tetap ada sebagai Edisi Lengkap.
 
 ## Fitur yang sudah selesai
 - **Modul kernel `cyberdragon`** (LKM via DKMS) → `cat /proc/cyberdragon`, `dmesg | grep cyberdragon`. Paket: `cyberdragon-kernel-dkms`.
 - **Bea Cukai** (pemindai unduhan, inotify+ClamAV) → `cyberdragon-customs on|off|status`. Paket: `cyberdragon-customs`.
-- **Sistem update APT** → `sudo apt update && sudo apt upgrade`. 5 paket: `cyberdragon-desktop` (meta), `-launchers`, `-dock`, `-customs`, `-kernel-dkms`.
+- **Sistem update APT** → `sudo apt update && sudo apt upgrade`. 6 paket: `cyberdragon-xfce`, `cyberdragon-desktop` (meta), `-launchers`, `-dock`, `-customs`, `-kernel-dkms`.
 - **Dock GNOME** (magnifikasi + flyout kategori), branding (GRUB/Plymouth/GDM/os-release), tools pentest (nmap, rustscan, Metasploit, Caido, AdaptixC2, Sleuth Kit, Autopsy), Tor Browser + proxychains.
 - Dokumentasi lengkap di `docs/00`–`13`.
 
@@ -36,15 +29,9 @@ sudo rm -f /etc/xdg/autostart/cyberdragon-xfce.desktop /etc/xdg/autostart/plank.
 - GitHub: **Reee72**.
 
 ## Yang BELUM selesai (lanjutkan nanti)
-1. **ISO ringan + toRAM (boot cepat)** — skrip siap: `scripts/41-build-slim-iso.sh`.
-   Hasil ~3 GB (tanpa Metasploit/Caido/AdaptixC2/DB ClamAV; tools ditarik via `apt`),
-   default boot `toram` (salin ke RAM → cepat). **Perlu dijalankan + diuji di VM:**
-   ```bash
-   sudo bash scripts/41-build-slim-iso.sh   # hasil: ~/isobuild/cyberdragon-os-slim.iso
-   ```
-2. **Migrasi XFCE penuh (opsional)** — XFCE sudah terinstall. Perlu: theming (wallpaper/Arc-Dark/Papirus),
-   Plank kanan+zoom, copot GNOME, rebuild. **PENTING:** autostart XFCE harus `OnlyShowIn=XFCE;` biar
-   tidak bocor ke sesi GNOME (penyebab bug Plank di atas).
+1. Unggah `cyberdragon-os-xfce.iso` ke Google Drive (oleh pemilik).
+2. Tool pentest belum disertakan di Edisi Ringan.
+3. `scripts/41-build-slim-iso.sh` jangan dipakai: belum teruji dan ikut membawa akun pribadi.
 
 ## Cheat-sheet demo (di VM)
 ```bash

@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+[ "$1" = configure ] || exit 0
+S=/usr/share/cyberdragon/xfce
+# bawaan untuk akun baru; akun yang sudah ada tidak ditimpa
+D=/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml
+mkdir -p "$D"
+for f in "$S"/config/xfce4/xfconf/xfce-perchannel-xml/*.xml; do
+    [ -e "$D/${f##*/}" ] || cp "$f" "$D/"
+done
+G=/etc/lightdm/lightdm-gtk-greeter.conf
+if [ -d /etc/lightdm ] && ! grep -qs cyberdragon "$G"; then
+    [ ! -f "$G" ] || cp -a "$G" "$G.sebelum-cyberdragon"
+    cp "$S/greeter/lightdm-gtk-greeter.conf" "$G"
+fi
+exit 0

@@ -1,0 +1,8 @@
+<?xml version="1.1" encoding="UTF-8"?>
+<channel name="xfce4-terminal" version="1.0">
+  <property name="color-background" type="string" value="#383c4a"/>
+  <property name="color-foreground" type="string" value="#e6f6f2"/>
+  <property name="color-cursor" type="string" value="#22d3ee"/>
+  <property name="font-name" type="string" value="Monospace 11"/>
+  <property name="misc-menubar-default" type="bool" value="false"/>
+</channel>

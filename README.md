@@ -12,7 +12,7 @@ dengan desktop GNOME kustom, dock magnifikasi ala macOS, anonimitas Tor, dan
 
 [![Download CyberDragon OS ISO](https://img.shields.io/badge/⬇%20Download%20CyberDragon%20OS%20ISO-Google%20Drive-4285F4?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/drive/folders/1y8OA3-vmN1Un2ud0crL7ew4U9vbjAv6F)
 
-<sub>ISO ~4,8 GB · klik tombol → langsung ke Google Drive</sub>
+<sub>Edisi Ringan (XFCE) ~0,7 GB · Edisi Lengkap (GNOME) ~4,8 GB · klik tombol → Google Drive</sub>
 
 </div>
 
@@ -118,8 +118,17 @@ Rincian tiap tahap ada di folder [`docs/`](docs/). Urutan besarnya:
 
 ## ⬇️ Download ISO
 
-ISO-nya berukuran **~4,8 GB** — melebihi batas file GitHub (100 MB di repo, 2 GB per aset
-Release), jadi file di-host di **Google Drive**:
+| | **Edisi Ringan (XFCE)** | Edisi Lengkap (GNOME) |
+|---|---|---|
+| File | `cyberdragon-os-xfce.iso` | `cyberdragon-os.iso` |
+| Ukuran | **~0,7 GB** | ~4,8 GB |
+| Desktop | XFCE, top bar + menu + dock naga | GNOME |
+| Bea Cukai, modul kernel, Tor + proxychains | ada | Bea Cukai & Tor (modul kernel lewat APT) |
+| Tool pentest | **belum disertakan** | ada |
+
+Keduanya **Live OS**: jalan langsung dari ISO/flashdisk, tanpa installer ke SSD. Edisi
+Ringan dirakit dari Debian bersih oleh `scripts/50-build-live-xfce.sh`. Login:
+`cyberdragon` / `cyberdragon`. File di-host di **Google Drive**:
 
 > ### 👉 [**Download CyberDragon OS ISO (Google Drive)**](https://drive.google.com/drive/folders/1y8OA3-vmN1Un2ud0crL7ew4U9vbjAv6F)
 

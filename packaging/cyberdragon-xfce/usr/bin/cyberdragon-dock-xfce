@@ -1,0 +1,455 @@
+#!/usr/bin/python3
+"""CyberDragon Dock untuk XFCE (X11 + GTK3).
+
+Padanan ekstensi GNOME Shell "CyberDragon Dock": dock tepi kanan yang sembunyi
+otomatis, gagang emblem naga, ikon membesar ke kiri, dan flyout per kategori.
+Tidak memakai CPU saat tersembunyi: timer hanya hidup selama dock terlihat.
+"""
+import fcntl
+import math
+import os
+import sys
+import time
+
+import gi
+
+gi.require_version("Gdk", "3.0")
+gi.require_version("Gtk", "3.0")
+gi.require_version("GdkPixbuf", "2.0")
+from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk  # noqa: E402
+
+SHARE = os.environ.get("CYBERDRAGON_SHARE", "/usr/share/cyberdragon/xfce")
+
+CATEGORIES = [
+    ("Cyber Destruction", "cybersecurity.png", {"x-pentest"}),
+    ("Cyber Eksploring", "network.png", {"network"}),
+    ("Cyber Fusion", "applications.png", {"office"}),
+    ("Cyber RevySystem", "system.png", {"system", "settings"}),
+    ("Cyber Repair", "utilities.png", {"utility", "accessories"}),
+]
+FILE_MANAGERS = ("thunar.desktop", "org.gnome.Nautilus.desktop")
+
+ICON = 40
+MAX_SCALE = 1.6
+RADIUS = 95.0
+LERP = 0.35
+PAD_X, PAD_Y = 6, 8
+ITEM = ICON + 12
+GAP = 8
+SEP_H = 9
+MARGIN = 6
+BAR_W = ITEM + 2 * PAD_X
+OVER = 30              # ruang di kiri untuk ikon yang membesar
+SLIDE = 0.20           # detik
+HIDE_DELAY = 0.26
+EDGE_W = 3
+
+CSS = b"""
+window.cd { background-color: transparent; }
+.cd-flyout { background-color: rgba(8,12,18,0.96);
+  border: 1px solid rgba(0,220,190,0.45); border-radius: 14px; padding: 8px; }
+.cd-title { color: #00e6c3; font-weight: bold; font-size: 12px; padding: 2px 8px 8px 8px; }
+.cd-row { background: none; border: none; box-shadow: none; text-shadow: none;
+  border-radius: 9px; padding: 6px 8px; }
+.cd-row:hover { background-color: rgba(0,220,190,0.25); }
+.cd-row label { color: #e6f6f2; font-size: 12px; }
+.cd-empty { color: #8899aa; padding: 4px 8px; }
+"""
+
+
+def rounded(cr, x, y, w, h, r, right=True):
+    cr.new_sub_path()
+    if right:
+        cr.arc(x + w - r, y + r, r, -math.pi / 2, 0)
+        cr.arc(x + w - r, y + h - r, r, 0, math.pi / 2)
+    else:
+        cr.line_to(x + w, y)
+        cr.line_to(x + w, y + h)
+    cr.arc(x + r, y + h - r, r, math.pi / 2, math.pi)
+    cr.arc(x + r, y + r, r, math.pi, 3 * math.pi / 2)
+    cr.close_path()
+
+
+def make_window():
+    win = Gtk.Window(type=Gtk.WindowType.TOPLEVEL)
+    win.set_title("cyberdragon-dock")
+    win.set_type_hint(Gdk.WindowTypeHint.DOCK)
+    win.set_decorated(False)
+    win.set_resizable(False)
+    win.set_accept_focus(False)
+    win.set_skip_taskbar_hint(True)
+    win.set_skip_pager_hint(True)
+    win.set_keep_above(True)
+    win.stick()
+    win.set_app_paintable(True)
+    win.get_style_context().add_class("cd")
+    visual = win.get_screen().get_rgba_visual()
+    if visual:
+        win.set_visual(visual)
+    return win
+
+
+class Dock:
+    def __init__(self):
+        provider = Gtk.CssProvider()
+        provider.load_from_data(CSS)
+        Gtk.StyleContext.add_provider_for_screen(
+            Gdk.Screen.get_default(), provider, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+
+        self.shown = False
+        self.tick_id = 0
+        self.progress = 0.0        # 0 tersembunyi, 1 terlihat penuh
+        self.last = 0.0
+        self.outside_since = None
+        self.focus = -1
+        self.flyout = None
+        self.flyout_rect = None
+        self.hover = -1
+        self.apps = None
+
+        big = int(ICON * MAX_SCALE)
+        self.icons = [self.load(os.path.join(SHARE, "icons", c[1]), big) for c in CATEGORIES]
+        self.emblem = self.load(os.path.join(SHARE, "emblem-logo.png"), 28)
+        self.files = self.find_files()
+        self.files_icon = self.themed(self.files, ICON)
+        self.scales = [1.0] * len(CATEGORIES)
+
+        self.bar_h = 2 * PAD_Y + len(CATEGORIES) * (ITEM + GAP) - GAP
+        if self.files:
+            self.bar_h += GAP + SEP_H + GAP + ITEM
+
+        self.build()
+        screen = Gdk.Screen.get_default()
+        screen.connect("monitors-changed", lambda *_: self.place())
+        screen.connect("size-changed", lambda *_: self.place())
+        self.monitor = Gio.AppInfoMonitor.get()
+        self.monitor.connect("changed", self.apps_changed)
+
+    @staticmethod
+    def load(path, size):
+        try:
+            return GdkPixbuf.Pixbuf.new_from_file_at_size(path, size, size)
+        except GLib.Error as err:
+            print(f"cyberdragon-dock: {err.message}", file=sys.stderr)
+            return None
+
+    @staticmethod
+    def find_files():
+        for name in FILE_MANAGERS:
+            try:
+                info = Gio.DesktopAppInfo.new(name)
+            except TypeError:
+                info = None
+            if info:
+                return info
+        return Gio.AppInfo.get_default_for_type("inode/directory", False)
+
+    @staticmethod
+    def themed(info, size):
+        if not info or not info.get_icon():
+            return None
+        found = Gtk.IconTheme.get_default().lookup_by_gicon(
+            info.get_icon(), size, Gtk.IconLookupFlags.FORCE_SIZE)
+        try:
+            return found.load_icon() if found else None
+        except GLib.Error:
+            return None
+
+    # ---------- jendela ----------
+    def build(self):
+        mask = Gdk.EventMask.ENTER_NOTIFY_MASK | Gdk.EventMask.BUTTON_PRESS_MASK
+
+        self.bar = make_window()
+        area = Gtk.DrawingArea()
+        area.set_size_request(BAR_W + OVER + MARGIN, self.bar_h)
+        area.add_events(mask)
+        area.connect("draw", self.draw_bar)
+        area.connect("button-press-event", self.on_click)
+        self.area = area
+        self.bar.add(area)
+
+        self.handle = make_window()
+        grip = Gtk.DrawingArea()
+        grip.set_size_request(42, 50)
+        grip.add_events(mask)
+        grip.connect("draw", self.draw_handle)
+        grip.connect("enter-notify-event", lambda *_: self.reveal())
+        grip.connect("button-press-event", lambda *_: self.reveal())
+        self.handle.add(grip)
+
+        self.edge = make_window()
+        strip = Gtk.DrawingArea()
+        strip.set_size_request(EDGE_W, self.bar_h)
+        strip.add_events(mask)
+        strip.connect("draw", self.draw_clear)
+        strip.connect("enter-notify-event", lambda *_: self.reveal())
+        self.edge.add(strip)
+
+        self.place()
+        self.edge.show_all()
+        self.handle.show_all()
+        self.place()
+
+    def place(self):
+        display = Gdk.Display.get_default()
+        mon = display.get_primary_monitor() or display.get_monitor(0)
+        if not mon:
+            return
+        self.geo = g = mon.get_geometry()
+        self.bar_x = g.x + g.width - MARGIN - BAR_W
+        self.bar_y = g.y + (g.height - self.bar_h) // 2
+        self.bar.move(self.bar_x - OVER, self.bar_y)
+        self.handle.move(g.x + g.width - 42, g.y + (g.height - 50) // 2)
+        self.edge.move(g.x + g.width - EDGE_W, self.bar_y)
+
+    # ---------- gambar ----------
+    @staticmethod
+    def draw_clear(_w, cr):
+        cr.set_operator(0)
+        cr.paint()
+        return True
+
+    def draw_handle(self, _w, cr):
+        self.draw_clear(_w, cr)
+        cr.set_operator(2)
+        rounded(cr, 0.5, 0.5, 42, 49, 14, right=False)
+        cr.set_source_rgba(8 / 255, 12 / 255, 18 / 255, 0.90)
+        cr.fill_preserve()
+        cr.set_source_rgba(0, 220 / 255, 190 / 255, 0.5)
+        cr.set_line_width(1)
+        cr.stroke()
+        if self.emblem:
+            Gdk.cairo_set_source_pixbuf(
+                cr, self.emblem, 9, (50 - self.emblem.get_height()) / 2)
+            cr.paint()
+        return True
+
+    def item_y(self, i):
+        y = PAD_Y + i * (ITEM + GAP)
+        return y + SEP_H + GAP if i >= len(CATEGORIES) else y
+
+    def draw_bar(self, _w, cr):
+        self.draw_clear(_w, cr)
+        cr.set_operator(2)
+        ease = 1 - (1 - self.progress) ** 3
+        cr.translate((1 - ease) * (BAR_W + MARGIN + 4), 0)
+        rounded(cr, OVER + 0.5, 0.5, BAR_W - 1, self.bar_h - 1, 18)
+        cr.set_source_rgba(8 / 255, 12 / 255, 18 / 255, 0.82)
+        cr.fill_preserve()
+        cr.set_source_rgba(0, 220 / 255, 190 / 255, 0.35)
+        cr.set_line_width(1)
+        cr.stroke()
+
+        if self.hover >= 0:
+            rounded(cr, OVER + PAD_X + 0.5, self.item_y(self.hover) + 0.5, ITEM - 1, ITEM - 1, 12)
+            cr.set_source_rgba(0, 220 / 255, 190 / 255, 0.20)
+            cr.fill_preserve()
+            cr.set_source_rgba(0, 220 / 255, 190 / 255, 0.55)
+            cr.stroke()
+
+        right = OVER + PAD_X + ITEM - 6
+        # gambar yang terbesar paling akhir supaya selalu di atas
+        for i in sorted(range(len(CATEGORIES)), key=lambda n: self.scales[n]):
+            pix = self.icons[i]
+            if not pix:
+                continue
+            size = ICON * self.scales[i]
+            k = size / max(pix.get_width(), pix.get_height())
+            cr.save()
+            cr.translate(right - size, self.item_y(i) + (ITEM - size) / 2)
+            cr.scale(k, k)
+            Gdk.cairo_set_source_pixbuf(cr, pix, 0, 0)
+            cr.paint()
+            cr.restore()
+
+        if self.files:
+            y = self.item_y(len(CATEGORIES))
+            cr.set_source_rgba(0, 220 / 255, 190 / 255, 0.30)
+            cr.rectangle(OVER + 14, y - GAP - SEP_H / 2, BAR_W - 28, 1)
+            cr.fill()
+            if self.files_icon:
+                Gdk.cairo_set_source_pixbuf(cr, self.files_icon, OVER + PAD_X + 6, y + 6)
+                cr.paint()
+        return True
+
+    # ---------- tampil / sembunyi ----------
+    def reveal(self):
+        self.outside_since = None
+        if self.shown:
+            return True
+        self.shown = True
+        self.scales = [1.0] * len(CATEGORIES)
+        self.handle.hide()
+        self.bar.show_all()
+        self.place()
+        self.last = time.monotonic()
+        if not self.tick_id:
+            self.tick_id = GLib.timeout_add(16, self.tick)
+        return True
+
+    def hide(self):
+        self.shown = False
+        self.focus = self.hover = -1
+        self.close_flyout()
+
+    def tick(self):
+        now = time.monotonic()
+        step = min(now - self.last, 0.1) / SLIDE
+        self.last = now
+        self.progress = max(0.0, min(1.0, self.progress + (step if self.shown else -step)))
+        if not self.shown:
+            if self.progress <= 0:
+                self.bar.hide()
+                self.handle.show_all()
+                self.place()
+                self.tick_id = 0
+                return False
+            self.area.queue_draw()
+            return True
+
+        _scr, px, py = Gdk.Display.get_default().get_default_seat().get_pointer().get_position()
+        in_bar = (px >= self.bar_x - 4 and self.bar_y - 4 <= py <= self.bar_y + self.bar_h + 4)
+        in_fly = False
+        if self.flyout_rect:
+            fx, fy, fw, fh = self.flyout_rect
+            in_fly = fx - 4 <= px <= self.bar_x and fy - 6 <= py <= fy + fh + 6
+
+        if in_bar or in_fly:
+            self.outside_since = None
+        elif self.outside_since is None:
+            self.outside_since = now
+        elif now - self.outside_since > HIDE_DELAY:
+            self.hide()
+            return True
+
+        ry = py - self.bar_y
+        cats_end = self.item_y(len(CATEGORIES) - 1) + ITEM
+        in_cats = in_bar and ry <= cats_end + GAP
+        nearest, best = -1, 1e9
+        for i in range(len(CATEGORIES)):
+            dist = abs(ry - (self.item_y(i) + ITEM / 2))
+            target = 1.0
+            if in_cats and dist < RADIUS:
+                target += (MAX_SCALE - 1) * (math.cos(dist / RADIUS * math.pi) + 1) / 2
+            elif in_fly and i == self.focus:
+                target = MAX_SCALE
+            self.scales[i] += (target - self.scales[i]) * LERP
+            if in_cats and dist < best:
+                nearest, best = i, dist
+        if in_cats:
+            self.hover = nearest
+            if nearest != self.focus:
+                self.focus = nearest
+                self.open_flyout(nearest)
+        elif in_bar:
+            self.hover = len(CATEGORIES) if self.files and ry >= self.item_y(len(CATEGORIES)) else -1
+            self.focus = -1
+            self.close_flyout()
+        self.area.queue_draw()
+        return True
+
+    # ---------- aplikasi ----------
+    def apps_changed(self, *_):
+        self.apps = None
+        self.files = self.files or self.find_files()
+
+    def apps_for(self, tokens):
+        if self.apps is None:
+            self.apps = []
+            for info in Gio.AppInfo.get_all():
+                if not info.should_show() or (info.get_id() or "").startswith("cyberdragon-cat-"):
+                    continue
+                cats = {c for c in (info.get_categories() or "").lower().split(";") if c}
+                self.apps.append((info, cats))
+            self.apps.sort(key=lambda a: a[0].get_display_name().lower())
+        return [info for info, cats in self.apps if cats & tokens]
+
+    def launch(self, info):
+        self.hide()
+        try:
+            info.launch([], Gdk.Display.get_default().get_app_launch_context())
+        except GLib.Error as err:
+            print(f"cyberdragon-dock: {err.message}", file=sys.stderr)
+
+    def on_click(self, _w, event):
+        if self.files and event.y >= self.item_y(len(CATEGORIES)):
+            self.launch(self.files)
+        return True
+
+    def open_flyout(self, index):
+        self.close_flyout()
+        label, _icon, tokens = CATEGORIES[index]
+        win = make_window()
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        box.get_style_context().add_class("cd-flyout")
+        box.set_size_request(230, -1)
+        title = Gtk.Label(label=label, xalign=0)
+        title.get_style_context().add_class("cd-title")
+        box.pack_start(title, False, False, 0)
+
+        rows = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=2)
+        apps = self.apps_for(tokens)
+        for info in apps:
+            btn = Gtk.Button()
+            btn.set_relief(Gtk.ReliefStyle.NONE)
+            btn.get_style_context().add_class("cd-row")
+            line = Gtk.Box(spacing=10)
+            icon = info.get_icon() or Gio.ThemedIcon.new("application-x-executable")
+            img = Gtk.Image.new_from_gicon(icon, Gtk.IconSize.LARGE_TOOLBAR)
+            img.set_pixel_size(22)
+            line.pack_start(img, False, False, 0)
+            text = Gtk.Label(label=info.get_display_name(), xalign=0)
+            text.set_ellipsize(3)
+            text.set_max_width_chars(30)
+            line.pack_start(text, True, True, 0)
+            btn.add(line)
+            btn.connect("clicked", lambda _b, a=info: self.launch(a))
+            rows.pack_start(btn, False, False, 0)
+        if not apps:
+            empty = Gtk.Label(label="(kosong)", xalign=0)
+            empty.get_style_context().add_class("cd-empty")
+            rows.pack_start(empty, False, False, 0)
+
+        scroll = Gtk.ScrolledWindow()
+        scroll.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        scroll.set_propagate_natural_height(True)
+        scroll.set_max_content_height(max(200, self.geo.height - 140))
+        scroll.add(rows)
+        box.pack_start(scroll, True, True, 0)
+        win.add(box)
+        box.show_all()
+
+        size = win.get_preferred_size()[1]
+        x = max(self.geo.x + 4, self.bar_x - OVER - size.width - 4)
+        y = self.bar_y + self.item_y(index) + ITEM // 2 - size.height // 2
+        y = max(self.geo.y + 34, min(y, self.geo.y + self.geo.height - size.height - 4))
+        self.flyout_rect = (x, y, size.width, size.height)
+        win.move(x, y)
+        win.show()
+        win.move(x, y)
+        self.flyout = win
+
+    def close_flyout(self):
+        if self.flyout:
+            self.flyout.destroy()
+        self.flyout = self.flyout_rect = None
+
+
+def main():
+    lock_dir = os.environ.get("XDG_RUNTIME_DIR") or "/tmp"
+    name = "cyberdragon-dock-%d%s.lock" % (
+        os.getuid(), os.environ.get("DISPLAY", "").replace("/", "_"))
+    lock = open(os.path.join(lock_dir, name), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        return 0
+    Dock()
+    Gtk.main()
+    return 0
+
+
+if __name__ == "__main__":
+    # XFCE berjalan di X11; pastikan GTK tidak mencoba Wayland.
+    os.environ.setdefault("GDK_BACKEND", "x11")
+    sys.exit(main())

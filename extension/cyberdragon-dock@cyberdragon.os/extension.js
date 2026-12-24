@@ -16,7 +16,7 @@ const CATEGORIES = [
     {label: 'Cyber Repair',      icon: 'utilities.png',     tokens: ['utility', 'accessories']},
 ];
 
-const PINNED = ['com.anthropic.Claude.desktop', 'org.gnome.Nautilus.desktop'];
+const PINNED = ['org.gnome.Nautilus.desktop'];
 
 const ICON_SIZE = 40;
 const MAX_SCALE = 1.6;   // peak magnification under the cursor

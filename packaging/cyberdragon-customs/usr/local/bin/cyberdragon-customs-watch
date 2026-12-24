@@ -7,11 +7,16 @@ scan_gate(){
   local f="$1" b; b="$(basename "$f")"; [ -f "$f" ] || return
   is_partial "$b" && return; sleep 1
   notify "🔍 Memindai" "$b sedang diperiksa…"
-  if clamscan --no-summary --infected "$f" | grep -q "FOUND"; then
+  local rc=0
+  clamscan --no-summary --infected "$f" >/dev/null 2>&1 || rc=$?
+  if [ "$rc" -eq 1 ]; then
      mv -f "$f" "$QUAR/" 2>/dev/null; notify -u critical "⛔ DITAHAN Bea Cukai" "$b berbahaya → dikarantina."
-  else
+  elif [ "$rc" -eq 0 ]; then
      setfattr -n "$MARK" -v ok "$f" 2>/dev/null; mv -f "$f" "$MAIN/" 2>/dev/null
      notify "✅ LOLOS Bea Cukai" "$b aman → Storage utama."
+  else
+     # pemindaian gagal: jangan pernah dianggap aman
+     notify -u critical "⚠️ Belum bisa diperiksa" "$b tetap di BrowserStorage."
   fi
 }
 pull_back(){
@@ -22,6 +27,15 @@ pull_back(){
   mv -f "$f" "$BROWSER/" 2>/dev/null
 }
 notify "🛡️ Bea Cukai aktif" "Unduhan & transfer diperiksa sebelum masuk Storage utama."
+db_ada(){ compgen -G "/var/lib/clamav/main.c[vl]d" >/dev/null && compgen -G "/var/lib/clamav/daily.c[vl]d" >/dev/null; }
+if ! db_ada; then
+  notify "⏳ Bea Cukai menyiapkan diri" "Mengunduh database virus. File ditahan dulu sampai selesai."
+  until db_ada; do sleep 5; done
+  notify "🛡️ Bea Cukai siap" "Database virus sudah ada."
+fi
 ( inotifywait -m -q -e close_write -e moved_to --format '%w%f' "$BROWSER" | while read -r f; do scan_gate "$f"; done ) &
 ( inotifywait -m -q -e close_write -e moved_to --format '%w%f' "$MAIN"    | while read -r f; do pull_back "$f"; done ) &
+# periksa file yang masuk sebelum pemantauan aktif
+for f in "$BROWSER"/*; do scan_gate "$f"; done
+for f in "$MAIN"/*; do pull_back "$f"; done
 wait

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=CyberDragon Dock
+Exec=cyberdragon-dock-xfce
+OnlyShowIn=XFCE;
+NoDisplay=true

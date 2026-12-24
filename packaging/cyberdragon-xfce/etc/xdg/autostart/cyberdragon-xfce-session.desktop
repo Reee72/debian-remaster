@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=CyberDragon XFCE
+Exec=cyberdragon-xfce-session
+OnlyShowIn=XFCE;
+NoDisplay=true

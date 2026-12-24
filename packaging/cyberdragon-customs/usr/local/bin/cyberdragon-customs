@@ -1,7 +1,10 @@
 #!/bin/bash
 SVC=cyberdragon-customs.service
 case "$1" in
-  on)  systemctl --user enable --now  $SVC && echo "Bea Cukai: AKTIF";;
+  on)  # unduh/perbarui database virus (dimatikan di ISO ringan agar boot cepat)
+       systemctl is-active -q clamav-freshclam || pkexec systemctl start clamav-freshclam \
+         || echo "Peringatan: database virus belum bisa diunduh, file akan ditahan."
+       systemctl --user enable --now  $SVC && echo "Bea Cukai: AKTIF";;
   off) systemctl --user disable --now $SVC && echo "Bea Cukai: NONAKTIF";;
   status) systemctl --user is-active $SVC;;
   *) echo "pemakaian: cyberdragon-customs {on|off|status}";;

@@ -1,0 +1,17 @@
+#!/bin/sh
+# Dijalankan saat login XFCE: wallpaper naga di setiap monitor + tombol Super.
+WALL=/usr/share/cyberdragon/wallpaper.png
+q() { xfconf-query -c xfce4-desktop -p "$1" 2>/dev/null; }
+[ -f "$WALL" ] && xrandr --query 2>/dev/null | awk '/ connected/{print $1}' | while read -r m; do
+    base="/backdrop/screen0/monitor$m/workspace0"
+    case "$(q "$base/last-image")" in
+        ""|*/backgrounds/xfce/*|*/desktop-base/*)   # belum diganti pengguna
+            xfconf-query -c xfce4-desktop -p "$base/last-image" -n -t string -s "$WALL"
+            xfconf-query -c xfce4-desktop -p "$base/image-style" -n -t int -s 5 ;;
+    esac
+done
+if ! xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/Super_L >/dev/null 2>&1; then
+    xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/Super_L \
+        -n -t string -s xfce4-popup-whiskermenu
+fi
+exit 0
